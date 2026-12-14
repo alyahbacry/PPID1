@@ -1,0 +1,358 @@
+---
+import { regulationsData } from "../data/site";
+
+const featuredOfficialDocs = [
+  {
+    title: "Daftar Informasi Publik (DIP) BBPPMPV BMTI",
+    category: "Daftar Informasi Publik",
+    href: "https://drive.google.com/file/d/1tbF4UmeVeaX7Qf-0ccToNFM6KG8LW2e7/view?usp=sharing",
+  },
+  {
+    title: "Realisasi Pendapatan Per Akun 2025",
+    category: "Informasi Keuangan",
+    href: "https://bbppmpvbmti.kemendikdasmen.go.id/Ppid/wp-content/uploads/2025/10/Realisasi-Pendapatan-Per-Akun-2025.pdf",
+  },
+  {
+    title: "Rekap Surat Keputusan 2026 & 2025",
+    category: "Keputusan & Kebijakan",
+    href: "https://docs.google.com/spreadsheets/d/1cCAb24EnlZuhiSOxB1qoe47uhnQo2TpBUrzWJmTNbIg/edit?usp=sharing",
+  },
+  {
+    title: "Dokumen RKAKL & DIPA BBPPMPV BMTI",
+    category: "Anggaran & DIPA",
+    href: "https://drive.google.com/drive/folders/1xx6tOXZIG26WhSx5DfXTuNMBpn7O8ev6?usp=drive_link",
+  },
+];
+---
+
+<section id="regulasi-dokumentasi" class="py-20 sm:py-24 bg-[#f4f8fb] relative">
+  <div class="container-corporate">
+    
+    <!-- Section Heading -->
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 reveal">
+      <div class="max-w-2xl">
+        <span class="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em] text-[#0074b7] mb-2">
+          <span class="w-4 h-[2.5px] bg-[#ffd43b] rounded-full"></span>
+          <span>Landasan Hukum &amp; POS</span>
+        </span>
+        <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#103852] tracking-tight">
+          Regulasi &amp; Dokumentasi Resmi
+        </h2>
+      </div>
+
+      <div class="shrink-0">
+        <a
+          href="/informasi-publik/regulasi"
+          class="btn-primary group/cta !py-2.5 !px-5 !text-xs sm:!text-sm !bg-[#ffd43b] hover:!bg-[#0074b7] !text-[#103852] hover:!text-white !border !border-[#ffd43b] hover:!border-[#0074b7] font-bold rounded-lg inline-flex items-center gap-2 shadow-sm transition-colors"
+        >
+          <span>Semua Regulasi</span>
+          <svg class="w-4 h-4 transition-transform duration-200 group-hover/cta:translate-x-0.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14"></path>
+            <path d="m12 5 7 7-7 7"></path>
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- Regulasi KIP & POS PPID (Seimbang 6 : 6 Kolom) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-14 items-start">
+      
+      <!-- Kolom Kiri: Regulasi KIP -->
+      <div class="lg:col-span-6 space-y-4 reveal">
+        <div class="flex items-center justify-between pb-3 border-b border-[#0074b7]/20">
+          <div class="flex items-center gap-3">
+            <!-- Ikon 3D Timbangan Regulasi -->
+            <div class="relative w-10 h-10 flex items-center justify-center shrink-0">
+              <span class="absolute -bottom-0.5 w-6 h-1.5 rounded-full bg-[#0074b7]/20 blur-[2px]" aria-hidden="true"></span>
+              <span class="reg-sparkle-a absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-[#ffd43b] shadow-[0_0_8px_#ffd43b]" aria-hidden="true"></span>
+              <span class="reg-sparkle-b absolute bottom-0.5 -left-1 w-1.5 h-1.5 rounded-full bg-[#38bdf8] shadow-[0_0_6px_#38bdf8]" aria-hidden="true"></span>
+              <svg viewBox="0 0 64 64" class="w-9 h-9 overflow-visible transition-transform duration-300 hover:-translate-y-0.5 hover:scale-105" aria-hidden="true">
+                <defs>
+                  <linearGradient id="grad-reg-beam" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#fff3a1" />
+                    <stop offset="50%" stop-color="#ffd43b" />
+                    <stop offset="100%" stop-color="#f59e0b" />
+                  </linearGradient>
+                  <linearGradient id="grad-reg-pan" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#7dd3fc" />
+                    <stop offset="100%" stop-color="#0284c7" />
+                  </linearGradient>
+                </defs>
+                <path d="M32 10v42M21 52h22M15 19h34" stroke="url(#grad-reg-beam)" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+                <circle cx="32" cy="11" r="3.5" fill="#ffd43b" />
+                <path d="M15 19l-6 12h12l-6-12Z" fill="url(#grad-reg-pan)" stroke="#0369a1" stroke-width="1.2" stroke-linejoin="round" />
+                <path d="M49 19l-6 12h12l-6-12Z" fill="url(#grad-reg-pan)" stroke="#0369a1" stroke-width="1.2" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <h3 class="text-base sm:text-lg font-extrabold text-[#103852]">
+              Regulasi Keterbukaan Informasi
+            </h3>
+          </div>
+
+        </div>
+
+        <div class="space-y-3">
+          {
+            regulationsData.generalRegulations.map((reg) => {
+              const isExternal = reg.href.startsWith("http");
+              return (
+                <div class="card-corporate p-4 sm:p-5 bg-white border border-slate-200/90 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:border-[#0074b7]/50 shadow-[0_2px_8px_-2px_rgba(0,116,183,0.06)] transition-all">
+                  <div class="space-y-1 min-w-0">
+                    <div class="flex items-center gap-2">
+                      <span class="px-2 py-0.5 rounded text-[10px] font-extrabold uppercase tracking-wider bg-[#0074b7] text-white">
+                        {reg.code}
+                      </span>
+                      <span class="text-[11px] font-semibold text-slate-500 truncate">
+                        {reg.category}
+                      </span>
+                    </div>
+                    <h4 class="text-sm font-bold text-[#103852] leading-snug line-clamp-2">
+                      {reg.title}
+                    </h4>
+                  </div>
+
+                  <div class="flex items-center gap-2 shrink-0">
+                    {reg.pdfHref && (
+                      <a
+                        href={reg.pdfHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        title="Unduh PDF"
+                        class="group/dl relative p-2 rounded-lg bg-[#f4f8fb] hover:bg-[#ffd43b] text-[#0074b7] hover:text-[#103852] border border-slate-200 hover:border-[#ffd43b] transition-colors"
+                      >
+                        <svg viewBox="0 0 36 36" class="w-4 h-4 overflow-visible transition-transform duration-200 group-hover/dl:translate-y-0.5" aria-hidden="true">
+                          <defs>
+                            <linearGradient id="grad-dl-arrow" x1="0" y1="0" x2="1" y2="1">
+                              <stop offset="0%" stop-color="#38bdf8" />
+                              <stop offset="100%" stop-color="#0284c7" />
+                            </linearGradient>
+                          </defs>
+                          <path d="M18 6v16m0 0-6-6m6 6 6-6" stroke="url(#grad-dl-arrow)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+                          <path d="M8 26v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none" />
+                        </svg>
+                      </a>
+                    )}
+                    <a
+                      href={reg.href}
+                      target={isExternal ? "_blank" : undefined}
+                      rel={isExternal ? "noopener noreferrer" : undefined}
+                      class="group/open px-3.5 py-2 rounded-lg bg-[#0074b7] hover:bg-[#005a8e] text-white text-xs font-bold inline-flex items-center gap-1.5 transition-colors whitespace-nowrap"
+                    >
+                      <span>Buka</span>
+                      {isExternal ? (
+                        <svg class="w-3.5 h-3.5 text-[#ffd43b] transition-transform duration-200 group-hover/open:translate-x-0.5 group-hover/open:-translate-y-0.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M15 3h6v6"></path>
+                          <path d="M10 14 21 3"></path>
+                          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                        </svg>
+                      ) : (
+                        <svg class="w-3.5 h-3.5 text-[#ffd43b] transition-transform duration-200 group-hover/open:translate-x-0.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M5 12h14"></path>
+                          <path d="m12 5 7 7-7 7"></path>
+                        </svg>
+                      )}
+                    </a>
+                  </div>
+                </div>
+              );
+            })
+          }
+        </div>
+      </div>
+
+      <!-- Kolom Kanan: Prosedur Operasional Standar (POS) -->
+      <div class="lg:col-span-6 space-y-4 reveal reveal-delay-1">
+        <div class="flex items-center justify-between pb-3 border-b border-[#0074b7]/20">
+          <div class="flex items-center gap-3">
+            <!-- Ikon 3D Dokumen POS -->
+            <div class="relative w-10 h-10 flex items-center justify-center shrink-0">
+              <span class="absolute -bottom-0.5 w-6 h-1.5 rounded-full bg-[#0074b7]/20 blur-[2px]" aria-hidden="true"></span>
+              <span class="reg-sparkle-a absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-[#ffd43b] shadow-[0_0_8px_#ffd43b]" aria-hidden="true"></span>
+              <span class="reg-sparkle-b absolute bottom-0.5 -left-1 w-1.5 h-1.5 rounded-full bg-[#38bdf8] shadow-[0_0_6px_#38bdf8]" aria-hidden="true"></span>
+              <svg viewBox="0 0 64 64" class="w-9 h-9 overflow-visible transition-transform duration-300 hover:-translate-y-0.5 hover:scale-105" aria-hidden="true">
+                <defs>
+                  <linearGradient id="grad-pos-doc" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#7dd3fc" />
+                    <stop offset="55%" stop-color="#0284c7" />
+                    <stop offset="100%" stop-color="#003d61" />
+                  </linearGradient>
+                  <linearGradient id="grad-pos-tag" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#fff3a1" />
+                    <stop offset="100%" stop-color="#f59e0b" />
+                  </linearGradient>
+                </defs>
+                <path d="M16 9h20l12 12v32a4 4 0 0 1-4 4H16a4 4 0 0 1-4-4V13a4 4 0 0 1 4-4Z" fill="url(#grad-pos-doc)" stroke="#0369a1" stroke-width="1.3" />
+                <path d="M36 9v12h12" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.3" stroke-linejoin="round" />
+                <path d="M20 31h20M20 39h15" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" />
+                <circle cx="45" cy="46" r="8.5" fill="url(#grad-pos-tag)" stroke="#ffffff" stroke-width="1.3" />
+                <path d="M42 46l2 2 4-4" stroke="#103852" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+              </svg>
+            </div>
+            <h3 class="text-base sm:text-lg font-extrabold text-[#103852]">
+              Prosedur Operasional Standar (POS)
+            </h3>
+          </div>
+
+        </div>
+
+        <div class="space-y-3">
+          {
+            regulationsData.posDocuments.map((pos) => {
+              const isExternal = pos.href.startsWith("http");
+              return (
+                <div class="card-corporate p-4 sm:p-5 bg-white border border-slate-200/90 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:border-[#0074b7]/50 shadow-[0_2px_8px_-2px_rgba(0,116,183,0.06)] transition-all">
+                  <div class="space-y-1 min-w-0">
+                    <div class="flex items-center gap-2">
+                      <span class="px-2 py-0.5 rounded text-[10px] font-extrabold uppercase tracking-wider bg-[#ffd43b] text-[#103852] border border-[#ffd43b]">
+                        {pos.code}
+                      </span>
+                      <span class="text-[11px] font-semibold text-slate-500 truncate">
+                        {pos.category}
+                      </span>
+                    </div>
+                    <h4 class="text-sm font-bold text-[#103852] leading-snug line-clamp-2">
+                      {pos.title}
+                    </h4>
+                  </div>
+
+                  <div class="shrink-0">
+                    <a
+                      href={pos.href}
+                      target={isExternal ? "_blank" : undefined}
+                      rel={isExternal ? "noopener noreferrer" : undefined}
+                      class="group/fld px-3.5 py-2 rounded-lg bg-[#f4f8fb] hover:bg-[#0074b7] text-[#0074b7] hover:text-white border border-[#0074b7]/25 hover:border-[#0074b7] text-xs font-bold inline-flex items-center gap-2 transition-colors whitespace-nowrap"
+                    >
+                      <svg viewBox="0 0 36 36" class="w-4 h-4 overflow-visible transition-transform duration-200 group-hover/fld:scale-110" aria-hidden="true">
+                        <defs>
+                          <linearGradient id="grad-btn-folder" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#ffe066" />
+                            <stop offset="100%" stop-color="#f59e0b" />
+                          </linearGradient>
+                        </defs>
+                        <path d="M5 10a2 2 0 0 1 2-2h7l3 3h12a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V10Z" fill="url(#grad-btn-folder)" stroke="#d97706" stroke-width="1.2" />
+                      </svg>
+                      <span>{isExternal ? "Folder" : "Detail"}</span>
+                    </a>
+                  </div>
+                </div>
+              );
+            })
+          }
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Dokumen Publikasi & Akuntabilitas Utama (Minimalis & Clean) -->
+    <div class="reveal reveal-delay-2">
+      <div class="flex items-center justify-between gap-4 mb-6">
+        <h3 class="text-xl sm:text-2xl font-bold text-[#103852] tracking-tight">
+          Dokumen Publikasi &amp; Akuntabilitas
+        </h3>
+        <a
+          href="/pbj/dokumen-pengadaan-barang-jasa"
+          class="group/arsip inline-flex items-center gap-1.5 text-sm font-semibold text-[#0074b7] hover:text-[#103852] transition-colors"
+        >
+          <span>Arsip PBJ (2023–2026)</span>
+          <svg class="w-4 h-4 transition-transform duration-200 group-hover/arsip:translate-x-1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14"></path>
+            <path d="m12 5 7 7-7 7"></path>
+          </svg>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {
+          featuredOfficialDocs.map((doc) => (
+            <a
+              href={doc.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group relative overflow-hidden rounded-2xl p-6 bg-white hover:bg-[#0074b7] border border-slate-200/90 hover:border-[#ffd43b] shadow-[0_2px_10px_-2px_rgba(0,116,183,0.08)] hover:shadow-xl hover:shadow-[#0074b7]/20 transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between"
+            >
+              <div>
+                <!-- Ikon Folder 3D Bergradasi -->
+                <div class="relative mb-4 w-12 h-12 flex items-center justify-center">
+                  <span class="absolute -bottom-0.5 w-8 h-2 rounded-full bg-[#0074b7]/20 blur-[2px] transition-all duration-300 group-hover:w-10 group-hover:bg-black/25" aria-hidden="true"></span>
+                  <span class="reg-sparkle-a absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-[#ffd43b] shadow-[0_0_8px_#ffd43b]" aria-hidden="true"></span>
+                  <span class="reg-sparkle-b absolute bottom-0.5 -left-1 w-1.5 h-1.5 rounded-full bg-[#38bdf8] shadow-[0_0_6px_#38bdf8]" aria-hidden="true"></span>
+                  <svg viewBox="0 0 64 64" class="w-11 h-11 overflow-visible transition-transform duration-300 group-hover:-translate-y-1 group-hover:scale-105" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="grad-doc-folder-top" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#fff3a1" />
+                        <stop offset="55%" stop-color="#ffd43b" />
+                        <stop offset="100%" stop-color="#f59e0b" />
+                      </linearGradient>
+                      <linearGradient id="grad-doc-folder-front" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#7dd3fc" />
+                        <stop offset="55%" stop-color="#0284c7" />
+                        <stop offset="100%" stop-color="#004973" />
+                      </linearGradient>
+                    </defs>
+                    <path d="M10 16a4 4 0 0 1 4-4h12l4 5h20a4 4 0 0 1 4 4v24a4 4 0 0 1-4 4H14a4 4 0 0 1-4-4V16Z" fill="url(#grad-doc-folder-top)" stroke="#d97706" stroke-width="1.2" />
+                    <path d="M9 24h46l-3 22a4 4 0 0 1-4 4H16a4 4 0 0 1-4-4L9 24Z" fill="url(#grad-doc-folder-front)" stroke="#ffffff" stroke-opacity="0.6" stroke-width="1.2" />
+                    <path d="M15 28h14" stroke="#ffffff" stroke-opacity="0.7" stroke-width="2" stroke-linecap="round" />
+                  </svg>
+                </div>
+
+                <!-- Judul Dokumen -->
+                <h4 class="text-sm sm:text-[15px] font-bold text-[#103852] group-hover:text-white leading-snug line-clamp-2 transition-colors">
+                  {doc.title}
+                </h4>
+              </div>
+
+              <!-- Footer Card: Kategori & Panah -->
+              <div class="mt-6 pt-3.5 border-t border-slate-200/80 group-hover:border-white/20 flex items-center justify-between text-xs font-semibold text-slate-500 group-hover:text-[#ffd43b] transition-colors">
+                <span class="truncate pr-2">{doc.category}</span>
+                <svg class="w-4 h-4 shrink-0 transition-transform duration-200 group-hover:translate-x-1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14"></path>
+                  <path d="m12 5 7 7-7 7"></path>
+                </svg>
+              </div>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .reg-sparkle-a {
+    animation: floatRegSparkleA 3.1s ease-in-out infinite;
+  }
+
+  .reg-sparkle-b {
+    animation: floatRegSparkleB 3.7s ease-in-out 0.9s infinite;
+  }
+
+  @keyframes floatRegSparkleA {
+    0%, 100% {
+      transform: translateY(0px) scale(1);
+      opacity: 0.95;
+    }
+    50% {
+      transform: translateY(-3px) scale(1.25);
+      opacity: 0.55;
+    }
+  }
+
+  @keyframes floatRegSparkleB {
+    0%, 100% {
+      transform: translateY(0px) scale(1);
+      opacity: 0.85;
+    }
+    50% {
+      transform: translateY(3px) scale(1.2);
+      opacity: 0.5;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reg-sparkle-a,
+    .reg-sparkle-b {
+      animation: none;
+    }
+  }
+</style>

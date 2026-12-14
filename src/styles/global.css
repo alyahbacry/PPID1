@@ -1,0 +1,438 @@
+@import "tailwindcss";
+
+/* ─── Tailwind v4: Calm & Balanced BMTI Design Tokens ───────────────────
+ * Sumber referensi identitas visual: src/assets/images/brand/logo-bmti.png
+ *   - Biru inti logo  : #0B75B4  → diturunkan saturasinya menjadi Ocean Calm
+ *   - Kuning logo     : #F6EC12  → diredam menjadi Muted Gold / Warm Amber
+ *   - Merah nyala api : #E62129  → diperlembut menjadi Soft Coral / Crimson
+ *   - Abu gelap logo  : #332C2B  → dipadukan dengan Deep Slate untuk teks
+ * ──────────────────────────────────────────────────────────────────────── */
+@theme {
+  --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+
+  /* Netral: Permukaan Warm Off-White & Soft Slate */
+  --color-canvas: #F7F8F9;
+  --color-surface: #FCFCFB;
+  --color-surface-muted: #EEF1F4;
+  --color-surface-tint: #E5EBF0;
+  --color-line: #DCE2E8;
+  --color-line-strong: #BDC7D1;
+
+  /* Netral: Tipografi Deep Charcoal-Slate (bukan hitam pekat) */
+  --color-ink: #263038;
+  --color-ink-secondary: #475560;
+  --color-ink-muted: #5C6974;
+  --color-ink-subtle: #6E7B86;
+  --color-ink-on-dark: #F4F6F8;
+  --color-ink-on-dark-muted: #C4D1DC;
+  --color-ink-on-dark-subtle: #9BB0C0;
+
+  /* Primary — Biru Tenang (Ocean Calm / Slate Blue) */
+  --color-ocean-50: #F0F5F8;
+  --color-ocean-100: #DFE9F0;
+  --color-ocean-200: #C0D4E2;
+  --color-ocean-300: #9CC0D8;
+  --color-ocean-400: #6792B0;
+  --color-ocean-500: #457393;
+  --color-ocean-600: #336282;
+  --color-ocean-700: #284E68;
+  --color-ocean-800: #1F3B4F;
+  --color-ocean-850: #244056;
+  --color-ocean-900: #1A2B38;
+  --color-ocean-950: #14212B;
+
+  /* Secondary / Accent Hangat — Kuning Soft (Muted Gold / Warm Amber) */
+  --color-gold-50: #FAF6EC;
+  --color-gold-100: #F2E7CB;
+  --color-gold-200: #E4CE96;
+  --color-gold-300: #D9BA73;
+  --color-gold-400: #BF9946;
+  --color-gold-500: #8E6E28;
+  --color-gold-600: #7C5E20;
+  --color-gold-700: #5E4616;
+
+  /* Status / Fokus — Merah Kalem (Soft Coral / Muted Crimson) */
+  --color-coral-50: #FAF1F0;
+  --color-coral-100: #F2DCDA;
+  --color-coral-200: #E3B8B4;
+  --color-coral-400: #D48581;
+  --color-coral-500: #B5504D;
+  --color-coral-600: #963F3C;
+  --color-coral-700: #742E2C;
+
+  /* Semantik Pendukung — Hijau Tenang (Muted Sage) & Teal */
+  --color-sage-50: #EEF5F2;
+  --color-sage-100: #D6E7DF;
+  --color-sage-400: #7BB39A;
+  --color-sage-600: #3D755E;
+  --color-sage-700: #2E5A48;
+  --color-mist-teal: #4A7A7E;
+}
+
+:root {
+  /* Alias Semantik Lama agar kompatibel & tetap satu sumber kebenaran */
+  --color-bg: var(--color-canvas);
+  --color-bg-surface: var(--color-surface);
+  --color-bg-light: var(--color-surface-muted);
+  --color-bg-muted: var(--color-surface-tint);
+
+  --color-border: var(--color-line);
+  --color-border-hover: var(--color-line-strong);
+
+  --color-primary: var(--color-ocean-800);
+  --color-primary-dark: var(--color-ocean-900);
+  --color-primary-darker: var(--color-ocean-950);
+  --color-secondary: var(--color-ocean-600);
+  --color-secondary-light: var(--color-ocean-400);
+  --color-accent: var(--color-ocean-600);
+  --color-accent-hover: var(--color-ocean-700);
+  --color-accent-soft: var(--color-ocean-50);
+  --color-accent-warm: var(--color-gold-500);
+  --color-accent-warm-soft: var(--color-gold-50);
+  --color-danger: var(--color-coral-600);
+  --color-danger-soft: var(--color-coral-50);
+
+  --color-text: var(--color-ink);
+  --color-text-muted: var(--color-ink-muted);
+
+  --font-heading: "Poppins", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+
+  /* Shadow Minimalis & Halus dengan nuansa deep slate-ocean */
+  --shadow-card: 0 1px 3px 0 rgba(26, 43, 56, 0.045), 0 1px 2px -1px rgba(26, 43, 56, 0.03);
+  --shadow-card-hover: 0 6px 18px -4px rgba(26, 43, 56, 0.09), 0 2px 6px -2px rgba(26, 43, 56, 0.04);
+  --shadow-navbar: 0 2px 10px -2px rgba(20, 33, 43, 0.22);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+  color: var(--color-ink);
+  background-color: var(--color-canvas);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-sans);
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+  overflow-x: hidden;
+  line-height: 1.65;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+/* Custom Scrollbar Minimalis */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-surface-muted);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-line-strong);
+  border-radius: 9999px;
+  border: 2px solid var(--color-surface-muted);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-ink-subtle);
+}
+
+/* Container Layout */
+.container-corporate {
+  width: 100%;
+  max-width: 1280px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .container-corporate {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .container-corporate {
+    padding-left: 2.5rem;
+    padding-right: 2.5rem;
+  }
+}
+
+/* Section Eyebrow Minimalis Modern */
+.section-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  font-family: var(--font-heading);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-ocean-600);
+  margin-bottom: 0.625rem;
+}
+
+.section-eyebrow::before {
+  content: "";
+  display: inline-block;
+  width: 20px;
+  height: 2.5px;
+  border-radius: 99px;
+  background: var(--color-gold-400);
+}
+
+.section-eyebrow-light {
+  color: var(--color-ocean-300);
+}
+
+.section-eyebrow-light::before {
+  background: var(--color-gold-300);
+}
+
+/* Modern Minimalist Card (Permukaan Ivory Soft dengan border halus) */
+.card-corporate {
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: 0.875rem;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.25s ease;
+}
+
+.card-corporate:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card-hover);
+  border-color: var(--color-line-strong);
+}
+
+/* Image Zoom Hover */
+.img-zoom-wrap {
+  overflow: hidden;
+}
+
+.img-zoom-wrap img {
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.img-zoom-wrap:hover img {
+  transform: scale(1.04);
+}
+
+/* Tombol CTA Utama — Biru Tenang (Ocean Calm) */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.625rem 1.25rem;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 0.875rem;
+  border-radius: 0.5rem;
+  background-color: var(--color-ocean-600);
+  color: var(--color-surface);
+  text-decoration: none;
+  box-shadow: 0 1px 2px 0 rgba(51, 98, 130, 0.18);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  background-color: var(--color-ocean-700);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px -2px rgba(40, 78, 104, 0.25);
+}
+
+.btn-primary:focus-visible {
+  outline: 2px solid var(--color-ocean-400);
+  outline-offset: 2px;
+}
+
+.btn-accent {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.625rem 1.25rem;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 0.875rem;
+  border-radius: 0.5rem;
+  background-color: var(--color-ocean-600);
+  color: var(--color-surface);
+  text-decoration: none;
+  box-shadow: 0 1px 2px 0 rgba(51, 98, 130, 0.18);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+
+.btn-accent:hover {
+  background-color: var(--color-ocean-700);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px -2px rgba(40, 78, 104, 0.25);
+}
+
+.btn-outline-light {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.625rem 1.25rem;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 0.875rem;
+  border-radius: 0.5rem;
+  background-color: rgba(244, 246, 248, 0.08);
+  backdrop-filter: blur(8px);
+  color: var(--color-ink-on-dark);
+  text-decoration: none;
+  border: 1px solid rgba(244, 246, 248, 0.22);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+}
+
+.btn-outline-light:hover {
+  background-color: rgba(244, 246, 248, 0.15);
+  border-color: rgba(244, 246, 248, 0.4);
+  transform: translateY(-1px);
+}
+
+.btn-outline-navy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.625rem 1.25rem;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 0.875rem;
+  border-radius: 0.5rem;
+  background-color: var(--color-surface);
+  color: var(--color-ink);
+  text-decoration: none;
+  border: 1px solid var(--color-line);
+  box-shadow: 0 1px 2px 0 rgba(26, 43, 56, 0.04);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+}
+
+.btn-outline-navy:hover {
+  background-color: var(--color-ocean-50);
+  border-color: var(--color-ocean-200);
+  color: var(--color-ocean-700);
+  transform: translateY(-1px);
+}
+
+.btn-outline-navy:focus-visible {
+  outline: 2px solid var(--color-ocean-400);
+  outline-offset: 2px;
+}
+
+/* Scroll Reveal Animation */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-delay-1 {
+  transition-delay: 0.08s;
+}
+.reveal-delay-2 {
+  transition-delay: 0.16s;
+}
+.reveal-delay-3 {
+  transition-delay: 0.24s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Hero Entry Animations */
+@keyframes heroFadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-hero-1 {
+  animation: heroFadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.05s both;
+}
+.animate-hero-2 {
+  animation: heroFadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both;
+}
+.animate-hero-3 {
+  animation: heroFadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.25s both;
+}
+.animate-hero-4 {
+  animation: heroFadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.35s both;
+}
+
+/* Rich HTML Content Links inside Blocks */
+.prose-ppid a {
+  color: var(--color-ocean-600);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.prose-ppid a:hover {
+  color: var(--color-ocean-700);
+}
+
+.prose-ppid ol {
+  list-style-type: decimal;
+  padding-left: 1.25rem;
+  margin-top: 0.5rem;
+  display: grid;
+  gap: 0.35rem;
+}

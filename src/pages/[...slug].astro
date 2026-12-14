@@ -1,0 +1,142 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+import PageHeader from "../components/PageHeader.astro";
+import BlockRenderer from "../components/BlockRenderer.astro";
+import { pages, type PageData } from "../data/pages";
+import { ChevronRight, FileCheck2, Phone } from "../components/icons";
+import { siteConfig } from "../data/site";
+
+export async function getStaticPaths() {
+  return Object.entries(pages).map(([slug, page]) => ({
+    params: { slug },
+    props: { slug, page },
+  }));
+}
+
+interface Props {
+  slug: string;
+  page: PageData;
+}
+
+const { slug, page } = Astro.props;
+
+const sectionPrefix = slug.split("/")[0];
+const sectionMap: Record<string, { label: string; href: string }> = {
+  profil: { label: "Profil PPID", href: "/profil" },
+  "informasi-publik": { label: "Informasi Publik", href: "/informasi-publik" },
+  "layanan-informasi": { label: "Layanan Informasi", href: "/layanan-informasi" },
+  publikasi: { label: "Publikasi", href: "/publikasi" },
+  pbj: { label: "Pengadaan Barang/Jasa (PBJ)", href: "/pbj" },
+};
+
+const parentSection = sectionMap[sectionPrefix] || {
+  label: "Informasi Publik",
+  href: "/informasi-publik",
+};
+
+const siblingPages = Object.entries(pages)
+  .filter(([k]) => k.startsWith(`${sectionPrefix}/`))
+  .map(([k, v]) => ({
+    slug: k,
+    title: v.title,
+    href: `/${k}`,
+    active: k === slug,
+  }));
+---
+
+<MainLayout
+  title={`${page.title} — PPID BBPPMPV BMTI Kemendikdasmen`}
+  description={page.description || `${page.title} pada portal resmi Pejabat Pengelola Informasi dan Dokumentasi (PPID) BBPPMPV BMTI Kemendikdasmen.`}
+>
+  <PageHeader
+    title={page.title}
+    eyebrow={parentSection.label}
+    description={page.description}
+    breadcrumbs={[
+      { label: parentSection.label, href: parentSection.href },
+      { label: page.title },
+    ]}
+    sourceUrl={page.source}
+  />
+
+  <section class="py-14 sm:py-18 bg-canvas">
+    <div class="container-corporate">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Main Content Area (8 cols) -->
+        <div class="lg:col-span-8">
+          <BlockRenderer blocks={page.blocks} slug={slug} />
+        </div>
+
+        <!-- Sidebar Navigation & Quick Service Card (4 cols) -->
+        <aside class="lg:col-span-4 space-y-6 lg:sticky lg:top-28">
+          <!-- Sibling Pages Menu -->
+          <div class="card-corporate overflow-hidden bg-surface">
+            <div class="p-4 sm:p-5 bg-ocean-800 text-ink-on-dark">
+              <span class="text-[10px] font-bold uppercase tracking-widest text-gold-300 block">
+                Menu Kategori
+              </span>
+              <h2 class="text-base font-extrabold mt-0.5 text-ink-on-dark">{parentSection.label}</h2>
+            </div>
+            <ul class="divide-y divide-line/70 max-h-[420px] overflow-y-auto p-2">
+              {
+                siblingPages.map((sib) => (
+                  <li>
+                    <a
+                      href={sib.href}
+                      class:list={[
+                        "flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition-colors cursor-pointer",
+                        sib.active
+                          ? "bg-ocean-50 text-ocean-700 font-bold border-l-4 border-gold-400"
+                          : "text-ink-secondary hover:bg-canvas hover:text-ocean-700",
+                      ]}
+                    >
+                      <span class="line-clamp-1">{sib.title}</span>
+                      <ChevronRight
+                        class:list={[
+                          "w-4 h-4 shrink-0",
+                          sib.active ? "text-ocean-600" : "text-ink-subtle",
+                        ]}
+                      />
+                    </a>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+
+          <!-- Help / CTA Card -->
+          <div class="card-corporate p-6 bg-surface border border-line shadow-sm space-y-4 relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-ocean-600 via-ocean-500 to-gold-300"></div>
+            <span class="inline-block px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-ocean-50 text-ocean-700 border border-ocean-100">
+              Unit Layanan Publik (ULP)
+            </span>
+            <h3 class="text-base sm:text-lg font-extrabold text-ink leading-snug">
+              Butuh Dokumen atau Informasi Publik Lainnya?
+            </h3>
+            <p class="text-xs sm:text-sm text-ink-muted leading-relaxed">
+              Sampaikan permohonan informasi publik secara daring atau hubungi petugas layanan informasi PPID BBPPMPV BMTI pada jam kerja.
+            </p>
+            <div class="space-y-2.5 pt-1 relative z-20">
+              <a
+                href="/layanan-informasi/formulir-permintaan-informasi"
+                class="btn-primary w-full justify-center !py-2.5 !text-xs cursor-pointer"
+              >
+                <FileCheck2 class="w-4 h-4 text-surface" />
+                <span>Formulir Permohonan Informasi</span>
+              </a>
+              <a
+                href={siteConfig.contact.whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-outline-navy w-full justify-center !py-2.5 !text-xs font-bold cursor-pointer"
+              >
+                <Phone class="w-3.5 h-3.5 text-sage-600" />
+                <span>WhatsApp ULP: {siteConfig.contact.whatsapp}</span>
+              </a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</MainLayout>

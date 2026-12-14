@@ -1,0 +1,175 @@
+---
+import { Image } from "astro:assets";
+import {
+  MapPin,
+  Phone,
+  Mail,
+  Clock,
+  ExternalLink,
+  ArrowUp,
+  MessageCircle,
+} from "./icons";
+import { siteConfig } from "../data/site";
+import logoBmti from "../assets/images/brand/logo-bmti.png";
+---
+
+<footer class="relative overflow-hidden bg-[#005a8e] text-white/90 border-t border-[#ffd43b]/40 mt-auto">
+  <div class="h-1 w-full bg-gradient-to-r from-[#0074b7] via-[#ffd43b] to-[#0074b7]" aria-hidden="true" />
+
+  <!-- Main Footer Content -->
+  <div class="container-corporate pt-16 pb-12 relative z-10">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+      
+      <!-- Column 1: Brand, Description & Official Contacts (7 Cols) -->
+      <div class="lg:col-span-7 space-y-6">
+        <!-- Logo Brand & Teks Samping -->
+        <a
+          href="/"
+          class="flex items-center gap-3 group focus:outline-none w-fit"
+          aria-label="Beranda PPID BBPPMPV BMTI"
+        >
+          <div class="flex items-center gap-3">
+            <Image
+              src={logoBmti}
+              alt="Logo BBPPMPV BMTI"
+              class="h-10 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+            />
+            <span class="text-white font-bold text-sm sm:text-base tracking-tight transition-colors group-hover:text-[#ffd43b]">
+              PPID
+            </span>
+          </div>
+        </a>
+
+        <p class="text-xs sm:text-sm text-white/85 leading-relaxed max-w-xl">
+          Pejabat Pengelola Informasi dan Dokumentasi (PPID) Balai Besar Pengembangan Penjaminan Mutu Pendidikan Vokasi Bidang Mesin dan Teknik Industri (BBPPMPV BMTI).
+        </p>
+
+        <!-- Contact Details Grid / List -->
+        <div class="space-y-3 text-xs sm:text-sm pt-1">
+          <div class="flex items-start gap-3">
+            <MapPin class="w-4 h-4 text-[#ffd43b] shrink-0 mt-0.5" />
+            <span class="leading-relaxed text-white/90">{siteConfig.contact.address}</span>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <Phone class="w-4 h-4 text-[#ffd43b] shrink-0" />
+            <span class="text-white/90">
+              Telp:{" "}
+              <a href={siteConfig.contact.phoneHref} class="text-white hover:text-[#ffd43b] font-semibold transition-colors">
+                {siteConfig.contact.phone}
+              </a>
+              {" "}· Faks: {siteConfig.contact.fax}
+            </span>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <MessageCircle class="w-4 h-4 text-[#ffd43b] shrink-0" />
+            <span class="text-white/90">
+              WhatsApp ULP:{" "}
+              <a
+                href={siteConfig.contact.whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-white hover:text-[#ffd43b] font-semibold transition-colors"
+              >
+                {siteConfig.contact.whatsapp}
+              </a>
+            </span>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <Mail class="w-4 h-4 text-[#ffd43b] shrink-0" />
+            <a
+              href={`mailto:${siteConfig.contact.email}`}
+              class="text-white hover:text-[#ffd43b] font-semibold break-all transition-colors"
+            >
+              {siteConfig.contact.email}
+            </a>
+          </div>
+
+          <div class="flex items-start gap-3">
+            <Clock class="w-4 h-4 text-[#ffd43b] shrink-0 mt-0.5" />
+            <span class="leading-relaxed text-white/90">
+              Senin–Kamis 09.00–15.00 WIB · Jumat 09.00–15.30 WIB (Pendaftaran 08.00–11.00 WIB)
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Column 2: Social Media & Official Channels (5 Cols) -->
+      <div class="lg:col-span-5 space-y-4 lg:pl-4 lg:border-l lg:border-[#ffd43b]/25">
+        <div class="inline-flex items-center gap-2">
+          <span class="w-4 h-[2.5px] bg-[#ffd43b] rounded-full"></span>
+          <h3 class="text-xs font-extrabold uppercase tracking-widest text-[#ffd43b]">
+            Kanal Resmi &amp; Media Sosial
+          </h3>
+        </div>
+        <p class="text-xs sm:text-sm text-white/85 leading-relaxed">
+          Kunjungi dan ikuti kanal resmi serta media sosial kami untuk mendapatkan informasi terbaru seputar layanan dan program kerja PPID BBPPMPV BMTI.
+        </p>
+        <div class="flex flex-wrap gap-2 pt-2">
+          {
+            siteConfig.socials.map((soc) => {
+              // Mengganti Linktree menjadi LinkedIn secara dinamis pada tampilan
+              const isLinktree = soc.name.toLowerCase().includes("linktree");
+              const socName = isLinktree ? "LinkedIn" : soc.name;
+              const socHref = isLinktree ? "https://www.linkedin.com/company/bbppmpvbmti" : soc.href;
+
+              return (
+                <a
+                  href={socHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="group px-3.5 py-2 rounded-xl bg-[#004973]/85 hover:bg-[#ffd43b] text-xs font-semibold text-white hover:text-[#103852] inline-flex items-center gap-2 border border-white/15 hover:border-[#ffd43b] transition-all duration-200 hover:-translate-y-0.5"
+                >
+                  <span>{socName}</span>
+                  <ExternalLink class="w-3.5 h-3.5 text-[#ffd43b] group-hover:text-[#103852] transition-colors" />
+                </a>
+              );
+            })
+          }
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Bottom Copyright & Back to Top Bar -->
+  <div class="border-t border-[#ffd43b]/25 bg-[#00446c]">
+    <div class="container-corporate py-5 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/80">
+      <div class="text-center sm:text-left space-y-1">
+        <p class="text-white/90">
+          &copy; {new Date().getFullYear()}{" "}
+          <strong class="text-[#ffd43b]">PPID BBPPMPV BMTI</strong> — Kementerian Pendidikan Dasar dan Menengah Republik Indonesia. Hak Cipta Dilindungi.
+        </p>
+        <p class="text-[11px] text-white/75">
+          Sumber Resmi:{" "}
+          <a
+            href={siteConfig.sourceUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-white hover:text-[#ffd43b] underline transition-colors"
+          >
+            bbppmpvbmti.kemendikdasmen.go.id/Ppid
+          </a>
+        </p>
+      </div>
+
+      <button
+        type="button"
+        id="scroll-to-top-btn"
+        aria-label="Kembali ke atas halaman"
+        class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#ffd43b] hover:bg-white text-[#103852] hover:text-[#0074b7] font-bold text-xs border border-[#ffd43b] transition-all cursor-pointer shadow-sm"
+      >
+        <span>Kembali ke Atas</span>
+        <ArrowUp class="w-4 h-4" />
+      </button>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById("scroll-to-top-btn")?.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+</script>

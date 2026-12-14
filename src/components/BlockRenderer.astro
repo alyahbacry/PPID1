@@ -1,0 +1,587 @@
+---
+import { Image } from "astro:assets";
+import {
+  FileText,
+  FolderOpen,
+  FileSpreadsheet,
+  Globe,
+  ClipboardList,
+  ExternalLink,
+  Clock,
+  Info,
+  CheckCircle2,
+  MapPin,
+  Phone,
+  Mail,
+  MessageCircle,
+  GraduationCap,
+  Briefcase,
+  ArrowRight,
+} from "./icons";
+import type { Block } from "../data/pages";
+import { getAssetImage } from "../utils/images";
+import { siteConfig, navMenu } from "../data/site";
+
+interface Props {
+  blocks: Block[];
+  slug?: string;
+}
+
+const { blocks, slug = "" } = Astro.props;
+
+// Resolve child links if block.type === "children"
+function getChildrenForSlug(currentSlug: string) {
+  const path = `/${currentSlug}`;
+  for (const top of navMenu) {
+    if (top.href === path && top.children) {
+      return top.children;
+    }
+    if (top.children) {
+      for (const sub of top.children) {
+        if (sub.href === path) {
+          if (sub.children && sub.children.length > 0) {
+            return sub.children;
+          }
+          // Fall back to sibling links in the same menu section when a leaf page includes a children block.
+          return top.children.filter((item) => item.href !== path);
+        }
+      }
+    }
+  }
+  return [];
+}
+
+const childLinks = getChildrenForSlug(slug);
+---
+
+<div class="space-y-8">
+  {
+    blocks.map((block, blockIdx) => {
+      if (block.type === "heading") {
+        return (
+          <div class="pt-2">
+            {block.eyebrow && <span class="section-eyebrow">{block.eyebrow}</span>}
+            <h2 class="text-xl sm:text-2xl font-extrabold text-ink leading-snug">
+              {block.text}
+            </h2>
+          </div>
+        );
+      }
+
+      if (block.type === "text") {
+        return (
+          <div
+            class="prose-ppid text-sm sm:text-base text-ink-secondary leading-relaxed bg-surface p-5 sm:p-6 rounded-xl border border-line shadow-xs"
+            set:html={block.html}
+          />
+        );
+      }
+
+      if (block.type === "notice") {
+        return (
+          <div class="p-5 rounded-xl bg-gold-50 border border-gold-200 text-gold-700 flex items-start gap-3.5">
+            <Info class="w-5 h-5 text-gold-500 shrink-0 mt-0.5" />
+            <div class="text-xs sm:text-sm leading-relaxed prose-ppid" set:html={block.html} />
+          </div>
+        );
+      }
+
+      if (block.type === "list") {
+        return (
+          <div class="card-corporate p-6 sm:p-7 bg-surface">
+            {block.title && (
+              <h3 class="text-base sm:text-lg font-extrabold text-ink mb-4 pb-3 border-b border-line/70">
+                {block.title}
+              </h3>
+            )}
+            {block.ordered ? (
+              <ol class="space-y-3">
+                {block.items.map((item, idx) => (
+                  <li class="flex items-start gap-3.5 text-sm sm:text-base text-ink-secondary">
+                    <span class="w-6 h-6 rounded-full bg-ocean-100 text-ocean-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
+                      {idx + 1}
+                    </span>
+                    <span class="leading-relaxed" set:html={item} />
+                  </li>
+                ))}
+              </ol>
+            ) : (
+              <ul class="space-y-3">
+                {block.items.map((item) => (
+                  <li class="flex items-start gap-3 text-sm sm:text-base text-ink-secondary">
+                    <CheckCircle2 class="w-4 h-4 text-ocean-600 shrink-0 mt-1" />
+                    <span class="leading-relaxed" set:html={item} />
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        );
+      }
+
+      if (block.type === "steps") {
+        return (
+          <div class="card-corporate p-6 sm:p-8 bg-surface">
+            {block.title && (
+              <h3 class="text-lg sm:text-xl font-extrabold text-ink mb-5 pb-3 border-b border-line/70">
+                {block.title}
+              </h3>
+            )}
+            <ol class="space-y-4">
+              {block.items.map((stepHtml, idx) => (
+                <li class="flex items-start gap-4 p-4 rounded-xl bg-canvas border border-line">
+                  <span class="w-8 h-8 rounded-xl bg-ocean-100 text-ocean-700 font-extrabold text-sm flex items-center justify-center shrink-0">
+                    {idx + 1}
+                  </span>
+                  <div
+                    class="prose-ppid text-sm sm:text-base text-ink-secondary leading-relaxed flex-1"
+                    set:html={stepHtml}
+                  />
+                </li>
+              ))}
+            </ol>
+          </div>
+        );
+      }
+
+      if (block.type === "schedule") {
+        return (
+          <div class="card-corporate overflow-hidden bg-surface">
+            <div class="p-4 sm:p-5 bg-ocean-800 text-ink-on-dark flex items-center gap-2.5">
+              <Clock class="w-5 h-5 text-gold-300" />
+              <h3 class="text-base sm:text-lg font-bold text-ink-on-dark">{block.title}</h3>
+            </div>
+            <div class="divide-y divide-line/70">
+              {block.rows.map((row) => (
+                <div class="p-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-1 hover:bg-canvas transition-colors">
+                  <span class="text-sm font-bold text-ink">{row.label}</span>
+                  <span class="text-sm font-medium text-ink-secondary bg-surface-muted px-3 py-1 rounded-lg self-start sm:self-auto">
+                    {row.value}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+        );
+      }
+
+      if (block.type === "docs") {
+        return (
+          <div class="space-y-3">
+            {block.title && (
+              <h3 class="text-base sm:text-lg font-extrabold text-ink">{block.title}</h3>
+            )}
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {block.items.map((doc) => {
+                const isExternal = doc.href?.startsWith("http");
+                return (
+                  <div class="card-corporate p-5 flex items-start justify-between gap-4 bg-surface">
+                    <div class="flex items-start gap-3.5 min-w-0">
+                      <div class="w-11 h-11 rounded-xl bg-ocean-50 text-ocean-600 flex items-center justify-center shrink-0">
+                        {doc.kind === "folder" ? (
+                          <FolderOpen class="w-5 h-5 text-ocean-600" />
+                        ) : doc.kind === "sheet" ? (
+                          <FileSpreadsheet class="w-5 h-5 text-sage-600" />
+                        ) : doc.kind === "form" ? (
+                          <ClipboardList class="w-5 h-5 text-ocean-600" />
+                        ) : doc.kind === "web" ? (
+                          <Globe class="w-5 h-5 text-ocean-600" />
+                        ) : (
+                          <FileText class="w-5 h-5 text-ocean-600" />
+                        )}
+                      </div>
+                      <div class="min-w-0">
+                        {doc.category && (
+                          <span class="inline-block px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-ocean-50 text-ocean-700 border border-ocean-100 mb-1">
+                            {doc.category}
+                          </span>
+                        )}
+                        <h4 class="text-sm sm:text-base font-bold text-ink leading-snug">
+                          {doc.title}
+                        </h4>
+                        {doc.description && (
+                          <p class="text-xs text-ink-muted mt-1">{doc.description}</p>
+                        )}
+                      </div>
+                    </div>
+
+                    {doc.href ? (
+                      <a
+                        href={doc.href}
+                        target={isExternal ? "_blank" : undefined}
+                        rel={isExternal ? "noopener noreferrer" : undefined}
+                        class="px-3.5 py-2 rounded-lg bg-ocean-800 hover:bg-ocean-600 text-surface text-xs font-bold inline-flex items-center gap-1.5 shrink-0 transition-colors"
+                      >
+                        <span>Buka</span>
+                        {isExternal ? (
+                          <ExternalLink class="w-3.5 h-3.5 text-ocean-200" />
+                        ) : (
+                          <ArrowRight class="w-3.5 h-3.5 text-ocean-200" />
+                        )}
+                      </a>
+                    ) : (
+                      <span class="px-2.5 py-1 rounded bg-surface-muted text-ink-muted text-[11px] font-semibold shrink-0">
+                        Belum Ditautkan
+                      </span>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        );
+      }
+
+      if (block.type === "yearDocs") {
+        return (
+          <div class="space-y-6">
+            {block.groups.map((grp) => (
+              <div class="card-corporate overflow-hidden bg-surface">
+                <div class="px-5 py-3.5 bg-ocean-800 text-ink-on-dark flex items-center justify-between">
+                  <h3 class="text-base font-extrabold flex items-center gap-2 text-ink-on-dark">
+                    <span class="px-2.5 py-0.5 rounded bg-gold-200/20 text-gold-300 border border-gold-300/35 text-xs font-bold">
+                      Tahun {grp.year}
+                    </span>
+                    <span class="text-ink-on-dark">Dokumen Pengadaan Barang/Jasa</span>
+                  </h3>
+                  <span class="text-xs text-ink-on-dark-muted">{grp.items.length} Paket</span>
+                </div>
+                <div class="divide-y divide-line/70">
+                  {grp.items.map((doc) => (
+                    <div class="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-canvas transition-colors">
+                      <div class="flex items-start gap-3">
+                        <FileText class="w-5 h-5 text-ocean-600 shrink-0 mt-0.5" />
+                        <span class="text-sm font-bold text-ink leading-snug">
+                          {doc.title}
+                        </span>
+                      </div>
+                      {doc.href && (
+                        <a
+                          href={doc.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="px-3.5 py-2 rounded-lg bg-ocean-800 hover:bg-ocean-600 text-surface text-xs font-bold inline-flex items-center gap-1.5 self-start sm:self-auto shrink-0 transition-colors"
+                        >
+                          <span>Lihat Dokumen</span>
+                          <ExternalLink class="w-3.5 h-3.5 text-ocean-200" />
+                        </a>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        );
+      }
+
+      if (block.type === "embed") {
+        return (
+          <div class="card-corporate overflow-hidden bg-surface">
+            <div class="px-5 py-3.5 bg-surface-muted border-b border-line flex items-center justify-between gap-3">
+              <div class="flex items-center gap-2 min-w-0">
+                <FileText class="w-4 h-4 text-ocean-600 shrink-0" />
+                <h3 class="text-sm font-bold text-ink truncate">{block.title}</h3>
+              </div>
+              {block.href && (
+                <a
+                  href={block.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-xs font-bold text-ocean-600 hover:text-ocean-700 inline-flex items-center gap-1 shrink-0"
+                >
+                  <span>Buka di Tab Baru</span>
+                  <ExternalLink class="w-3.5 h-3.5" />
+                </a>
+              )}
+            </div>
+            <div class="w-full h-[480px] sm:h-[600px] bg-surface-muted">
+              <iframe
+                src={block.src}
+                title={block.title}
+                loading="lazy"
+                class="w-full h-full border-0"
+                allow="autoplay"
+              />
+            </div>
+          </div>
+        );
+      }
+
+      if (block.type === "images") {
+        if (slug === "publikasi/majalah-swara") {
+          return (
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-5">
+              {block.images.map((imgItem) => {
+                const assetImg = getAssetImage(imgItem.src);
+                const content = (
+                  <figure class="card-corporate overflow-hidden bg-surface flex flex-col justify-between h-full group">
+                    <div class="p-3 bg-surface-muted flex items-center justify-center img-zoom-wrap">
+                      {assetImg ? (
+                        <Image
+                          src={assetImg}
+                          alt={imgItem.alt}
+                          widths={[400, 900]}
+                          sizes="(max-width: 768px) 100vw, 50vw"
+                          class="w-full h-auto object-contain rounded-lg max-h-72"
+                        />
+                      ) : (
+                        <div class="py-12 text-xs text-ink-muted">{imgItem.alt}</div>
+                      )}
+                    </div>
+                    {(imgItem.caption || imgItem.alt) && (
+                      <figcaption class="p-3.5 border-t border-line/70 text-xs sm:text-sm font-bold text-ink text-center">
+                        {imgItem.caption || imgItem.alt}
+                      </figcaption>
+                    )}
+                  </figure>
+                );
+
+                return imgItem.href ? (
+                  <a href={imgItem.href} target="_blank" rel="noopener noreferrer" class="block h-full">
+                    {content}
+                  </a>
+                ) : (
+                  content
+                );
+              })}
+            </div>
+          );
+        }
+
+        const isGrid = block.layout === "portrait" || block.layout === "gallery";
+        const gridClass =
+          block.layout === "portrait"
+            ? "grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-5"
+            : block.layout === "gallery"
+            ? "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"
+            : "flex flex-col items-center gap-6";
+        const groupId = `poster-${slug.replace(/[^a-z0-9]/gi, "-") || "page"}-${blockIdx}`;
+
+        return (
+          <div class={gridClass}>
+            {block.images.map((imgItem) => {
+              const assetImg = getAssetImage(imgItem.src);
+              const isExternalImg = imgItem.src.startsWith("http");
+              const popupSrc = assetImg ? assetImg.src : isExternalImg ? imgItem.src : "";
+              const captionText = imgItem.caption || imgItem.alt;
+
+              return (
+                <button
+                  type="button"
+                  data-poster-trigger={popupSrc ? "true" : undefined}
+                  data-poster-src={popupSrc}
+                  data-poster-alt={imgItem.alt}
+                  data-poster-caption={captionText}
+                  data-poster-group={groupId}
+                  aria-label={`Perbesar poster: ${captionText}`}
+                  class:list={[
+                    "group text-left cursor-zoom-in focus:outline-none focus-visible:ring-2 focus-visible:ring-ocean-500 rounded-2xl transition-transform duration-300",
+                    isGrid ? "w-full h-full block" : "w-fit max-w-full mx-auto block",
+                  ]}
+                >
+                  <figure
+                    class:list={[
+                      "card-corporate overflow-hidden bg-surface flex flex-col justify-between",
+                      isGrid ? "w-full h-full" : "w-fit max-w-full",
+                    ]}
+                  >
+                    <div class="p-2.5 sm:p-3 bg-surface-muted flex items-center justify-center img-zoom-wrap relative">
+                      {assetImg ? (
+                        <Image
+                          src={assetImg}
+                          alt={imgItem.alt}
+                          widths={[400, 900, 1400]}
+                          sizes={isGrid ? "(max-width: 768px) 50vw, 33vw" : "(max-width: 768px) 100vw, 900px"}
+                          class:list={[
+                            "block rounded-lg",
+                            isGrid ? "w-full h-auto" : "w-auto max-w-full h-auto",
+                          ]}
+                        />
+                      ) : isExternalImg ? (
+                        <img
+                          src={imgItem.src}
+                          alt={imgItem.alt}
+                          loading="lazy"
+                          class:list={[
+                            "block rounded-lg",
+                            isGrid ? "w-full h-auto" : "w-auto max-w-full h-auto",
+                          ]}
+                        />
+                      ) : (
+                        <div class="py-12 px-8 text-xs text-ink-muted">{imgItem.alt}</div>
+                      )}
+
+                      {popupSrc && (
+                        <span
+                          aria-hidden="true"
+                          class="pointer-events-none absolute top-4 right-4 z-10 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-ocean-900/80 backdrop-blur-md text-ink-on-dark text-[11px] font-semibold shadow-lg border border-white/15 opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200"
+                        >
+                          <svg
+                            class="w-3.5 h-3.5"
+                            xmlns="http://www.w3.org/2000/svg"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          >
+                            <circle cx="11" cy="11" r="8" />
+                            <path d="m21 21-4.3-4.3" />
+                            <path d="M11 8v6" />
+                            <path d="M8 11h6" />
+                          </svg>
+                          <span>Perbesar</span>
+                        </span>
+                      )}
+                    </div>
+                    {captionText && (
+                      <figcaption class="p-3.5 border-t border-line/70 text-xs sm:text-sm font-bold text-ink text-center group-hover:text-ocean-700 transition-colors">
+                        {captionText}
+                      </figcaption>
+                    )}
+                  </figure>
+                </button>
+              );
+            })}
+          </div>
+        );
+      }
+
+      if (block.type === "profile") {
+        const photoAsset = getAssetImage(block.photo);
+        return (
+          <div class="card-corporate overflow-hidden bg-surface">
+            <div class="h-1.5 bg-gradient-to-r from-ocean-600 via-ocean-500 to-gold-300" />
+            <div class="p-6 sm:p-8 grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+              <div class="md:col-span-3 flex flex-col items-center text-center">
+                {photoAsset && (
+                  <Image
+                    src={photoAsset}
+                    alt={block.name}
+                    width={220}
+                    height={280}
+                    class="w-40 h-48 object-cover object-top rounded-2xl shadow-md border-2 border-line"
+                  />
+                )}
+                <h3 class="text-base font-extrabold text-ink mt-3">{block.name}</h3>
+                <p class="text-xs text-ocean-600 font-semibold mt-1">{block.position}</p>
+              </div>
+
+              <div class="md:col-span-9 space-y-5">
+                <div class="p-4 rounded-xl bg-canvas border border-line text-xs sm:text-sm">
+                  <span class="font-bold text-ink block mb-1">Alamat Kedinasan:</span>
+                  <span class="text-ink-muted">{block.address}</span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div>
+                    <h4 class="text-xs font-extrabold uppercase tracking-wider text-ocean-700 flex items-center gap-1.5 mb-2.5">
+                      <GraduationCap class="w-4 h-4" />
+                      <span>Riwayat Pendidikan</span>
+                    </h4>
+                    <ul class="space-y-2 text-xs sm:text-sm text-ink-secondary">
+                      {block.education.map((edu) => (
+                        <li class="flex items-start gap-2">
+                          <span class="w-1.5 h-1.5 rounded-full bg-gold-400 mt-2 shrink-0" />
+                          <span>{edu}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div>
+                    <h4 class="text-xs font-extrabold uppercase tracking-wider text-ocean-700 flex items-center gap-1.5 mb-2.5">
+                      <Briefcase class="w-4 h-4" />
+                      <span>Riwayat Jabatan / Pekerjaan</span>
+                    </h4>
+                    <ul class="space-y-2 text-xs sm:text-sm text-ink-secondary">
+                      {block.experience.map((exp) => (
+                        <li class="border-l-2 border-ocean-300 pl-3 py-0.5">
+                          <span class="text-[11px] font-bold text-ink block">
+                            {exp.period}
+                          </span>
+                          <span class="text-ink-muted">{exp.role}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        );
+      }
+
+      if (block.type === "contact") {
+        return (
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="card-corporate p-5 bg-canvas border border-line">
+              <MapPin class="w-5 h-5 text-ocean-600 mb-2" />
+              <h4 class="text-sm font-bold text-ink">Unit Layanan Publik (ULP)</h4>
+              <p class="text-xs text-ink-muted mt-1 leading-relaxed">
+                {siteConfig.contact.address}
+              </p>
+            </div>
+            <div class="card-corporate p-5 bg-canvas border border-line">
+              <Phone class="w-5 h-5 text-ocean-600 mb-2" />
+              <h4 class="text-sm font-bold text-ink">Telepon & WhatsApp</h4>
+              <p class="text-xs text-ink-muted mt-1">
+                Telepon: <a href={siteConfig.contact.phoneHref} class="font-bold text-ink hover:text-ocean-700">{siteConfig.contact.phone}</a>
+              </p>
+              <p class="text-xs text-ink-muted mt-0.5">
+                WhatsApp:{" "}
+                <a href={siteConfig.contact.whatsappHref} target="_blank" rel="noopener noreferrer" class="font-bold text-sage-600 hover:text-sage-700">
+                  {siteConfig.contact.whatsapp}
+                </a>
+              </p>
+            </div>
+            <div class="card-corporate p-5 bg-canvas border border-line">
+              <Mail class="w-5 h-5 text-ocean-600 mb-2" />
+              <h4 class="text-sm font-bold text-ink">Surat Elektronik Resmi</h4>
+              <p class="text-xs text-ink-muted mt-1 break-all">
+                <a href={`mailto:${siteConfig.contact.email}`} class="font-bold text-ocean-600 hover:text-ocean-700">
+                  {siteConfig.contact.email}
+                </a>
+              </p>
+            </div>
+          </div>
+        );
+      }
+
+      if (block.type === "children" && childLinks.length > 0) {
+        return (
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {childLinks.map((child) => (
+              <a
+                href={child.href}
+                target={child.external ? "_blank" : undefined}
+                rel={child.external ? "noopener noreferrer" : undefined}
+                class="card-corporate p-5 flex items-center justify-between gap-4 group bg-surface hover:border-ocean-300 transition-colors"
+              >
+                <div>
+                  <span class="text-[10px] font-bold uppercase tracking-wider text-ocean-600">
+                    Sub-Halaman Resmi
+                  </span>
+                  <h4 class="text-base font-bold text-ink group-hover:text-ocean-700 mt-0.5">
+                    {child.label}
+                  </h4>
+                </div>
+                <div class="w-9 h-9 rounded-lg bg-surface-muted group-hover:bg-ocean-600 text-ocean-600 group-hover:text-surface flex items-center justify-center shrink-0 transition-colors">
+                  {child.external ? (
+                    <ExternalLink class="w-4 h-4" />
+                  ) : (
+                    <ArrowRight class="w-4 h-4" />
+                  )}
+                </div>
+              </a>
+            ))}
+          </div>
+        );
+      }
+
+      return null;
+    })
+  }
+</div>

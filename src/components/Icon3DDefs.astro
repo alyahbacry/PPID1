@@ -1,0 +1,227 @@
+---
+/**
+ * Shared 3D SVG Gradients & Specular Lighting Definitions
+ * Dimuat satu kali di dalam <body> agar tidak ada duplikasi ID di DOM.
+ * Catatan: menggunakan position:absolute; width:0; height:0 (bukan display:none)
+ * agar referensi url(#...) selalu aktif di semua browser.
+ */
+---
+
+<svg
+  id="icon-3d-defs"
+  aria-hidden="true"
+  width="0"
+  height="0"
+  style="position:absolute;width:0;height:0;overflow:hidden;pointer-events:none"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <defs>
+    <!-- Glossy Top-Left Specular Reflection (Universal Lighting 135°) -->
+    <linearGradient id="i3d-gloss" x1="15%" y1="0%" x2="70%" y2="80%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.72" />
+      <stop offset="48%" stop-color="#FFFFFF" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+    </linearGradient>
+
+    <linearGradient id="i3d-gloss-soft" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.52" />
+      <stop offset="55%" stop-color="#FFFFFF" stop-opacity="0.08" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+    </linearGradient>
+
+    <linearGradient id="i3d-rim" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.88" />
+      <stop offset="60%" stop-color="#FFFFFF" stop-opacity="0.15" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.14" />
+    </linearGradient>
+
+    <linearGradient id="i3d-white-gloss" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="65%" stop-color="#F1F7FC" />
+      <stop offset="100%" stop-color="#D7E6F5" />
+    </linearGradient>
+
+    <!-- Soft Ground Contact Shadow -->
+    <radialGradient id="i3d-ground" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#1E293B" stop-opacity="0.28" />
+      <stop offset="65%" stop-color="#1E293B" stop-opacity="0.09" />
+      <stop offset="100%" stop-color="#1E293B" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- 1. EMERALD / CHECKMARK (Vibrant Mint → Emerald → Deep Green) -->
+    <linearGradient id="i3d-emerald" x1="12%" y1="8%" x2="88%" y2="94%">
+      <stop offset="0%" stop-color="#6EE7B7" />
+      <stop offset="42%" stop-color="#10B981" />
+      <stop offset="100%" stop-color="#047857" />
+    </linearGradient>
+    <linearGradient id="i3d-emerald-bevel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#059669" />
+      <stop offset="100%" stop-color="#065F46" />
+    </linearGradient>
+
+    <!-- 2. RAINBOW STAR / AWARD / TARGET -->
+    <linearGradient id="i3d-rainbow" x1="5%" y1="5%" x2="95%" y2="95%">
+      <stop offset="0%" stop-color="#FF5E9C" />
+      <stop offset="28%" stop-color="#FBBF24" />
+      <stop offset="56%" stop-color="#34D399" />
+      <stop offset="78%" stop-color="#38BDF8" />
+      <stop offset="100%" stop-color="#8B5CF6" />
+    </linearGradient>
+    <linearGradient id="i3d-rainbow-bevel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#BE185D" />
+      <stop offset="50%" stop-color="#0284C7" />
+      <stop offset="100%" stop-color="#5B21B6" />
+    </linearGradient>
+
+    <!-- 3. TEAL / CALENDAR TEAL -->
+    <linearGradient id="i3d-teal" x1="10%" y1="5%" x2="90%" y2="95%">
+      <stop offset="0%" stop-color="#5EEAD4" />
+      <stop offset="45%" stop-color="#14B8A6" />
+      <stop offset="100%" stop-color="#0F766E" />
+    </linearGradient>
+    <linearGradient id="i3d-teal-bevel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0D9488" />
+      <stop offset="100%" stop-color="#115E59" />
+    </linearGradient>
+    <linearGradient id="i3d-teal-sheet" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="70%" stop-color="#E6FFFA" />
+      <stop offset="100%" stop-color="#CCFBF1" />
+    </linearGradient>
+
+    <!-- 4. WAVY CHAT BUBBLE (Aqua → Mint → Sky) -->
+    <linearGradient id="i3d-bubble" x1="10%" y1="5%" x2="90%" y2="95%">
+      <stop offset="0%" stop-color="#67E8F9" />
+      <stop offset="42%" stop-color="#10B981" />
+      <stop offset="100%" stop-color="#0284C7" />
+    </linearGradient>
+    <linearGradient id="i3d-bubble-bevel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#059669" />
+      <stop offset="100%" stop-color="#0369A1" />
+    </linearGradient>
+
+    <!-- 5. SKY / CLOUD SYNC / GLOBE -->
+    <linearGradient id="i3d-sky" x1="10%" y1="5%" x2="90%" y2="95%">
+      <stop offset="0%" stop-color="#7DD3FC" />
+      <stop offset="45%" stop-color="#0EA5E9" />
+      <stop offset="100%" stop-color="#1D4ED8" />
+    </linearGradient>
+    <linearGradient id="i3d-sky-bevel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0284C7" />
+      <stop offset="100%" stop-color="#1E3A8A" />
+    </linearGradient>
+    <linearGradient id="i3d-cloud" x1="18%" y1="0%" x2="82%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="50%" stop-color="#E0F2FE" />
+      <stop offset="100%" stop-color="#7DD3FC" />
+    </linearGradient>
+    <linearGradient id="i3d-cloud-bevel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8" />
+      <stop offset="100%" stop-color="#0284C7" />
+    </linearGradient>
+
+    <!-- 6. CRIMSON / CIRCULAR RED CONTROL / ALERT -->
+    <linearGradient id="i3d-crimson" x1="12%" y1="6%" x2="88%" y2="94%">
+      <stop offset="0%" stop-color="#FDA4AF" />
+      <stop offset="32%" stop-color="#F43F5E" />
+      <stop offset="100%" stop-color="#B91C1C" />
+    </linearGradient>
+    <linearGradient id="i3d-crimson-bevel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E11D48" />
+      <stop offset="100%" stop-color="#7F1D1D" />
+    </linearGradient>
+
+    <!-- 7. AMBER / GOLD / FOLDER / ZAP -->
+    <linearGradient id="i3d-amber" x1="12%" y1="6%" x2="88%" y2="94%">
+      <stop offset="0%" stop-color="#FEF08A" />
+      <stop offset="40%" stop-color="#F59E0B" />
+      <stop offset="100%" stop-color="#EA580C" />
+    </linearGradient>
+    <linearGradient id="i3d-amber-bevel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D97706" />
+      <stop offset="100%" stop-color="#9A3412" />
+    </linearGradient>
+    <linearGradient id="i3d-amber-back" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FBBF24" />
+      <stop offset="100%" stop-color="#B45309" />
+    </linearGradient>
+
+    <!-- 8. INDIGO / DOCUMENT / EDUCATION / STRUCTURE -->
+    <linearGradient id="i3d-indigo" x1="10%" y1="6%" x2="90%" y2="94%">
+      <stop offset="0%" stop-color="#A5B4FC" />
+      <stop offset="42%" stop-color="#6366F1" />
+      <stop offset="100%" stop-color="#4338CA" />
+    </linearGradient>
+    <linearGradient id="i3d-indigo-bevel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4F46E5" />
+      <stop offset="100%" stop-color="#312E81" />
+    </linearGradient>
+
+    <!-- 9. VIOLET / SEARCH / MEDIA / SPARK -->
+    <linearGradient id="i3d-violet" x1="10%" y1="6%" x2="90%" y2="94%">
+      <stop offset="0%" stop-color="#F0ABFC" />
+      <stop offset="42%" stop-color="#A855F7" />
+      <stop offset="100%" stop-color="#6D28D9" />
+    </linearGradient>
+    <linearGradient id="i3d-violet-bevel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9333EA" />
+      <stop offset="100%" stop-color="#4C1D95" />
+    </linearGradient>
+
+    <!-- 10. OCEAN / PRIMARY UI / LOCATION -->
+    <linearGradient id="i3d-ocean" x1="10%" y1="6%" x2="90%" y2="94%">
+      <stop offset="0%" stop-color="#67E8F9" />
+      <stop offset="45%" stop-color="#0EA5E9" />
+      <stop offset="100%" stop-color="#0B75B4" />
+    </linearGradient>
+    <linearGradient id="i3d-ocean-bevel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0284C7" />
+      <stop offset="100%" stop-color="#075985" />
+    </linearGradient>
+
+    <!-- 11. PAPER / DOCUMENT SHEET -->
+    <linearGradient id="i3d-paper" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="68%" stop-color="#EEF4FA" />
+      <stop offset="100%" stop-color="#D6E4F2" />
+    </linearGradient>
+    <linearGradient id="i3d-paper-fold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#C7D2FE" />
+      <stop offset="100%" stop-color="#818CF8" />
+    </linearGradient>
+
+    <!-- 12. COMPACT LUMINOUS UI GLYPHS (Arrows / Chevrons / External) -->
+    <linearGradient id="i3d-ui-vibrant" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8" />
+      <stop offset="50%" stop-color="#0EA5E9" />
+      <stop offset="100%" stop-color="#6366F1" />
+    </linearGradient>
+    <linearGradient id="i3d-ui-light" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="55%" stop-color="#E0F2FE" />
+      <stop offset="100%" stop-color="#FDE68A" />
+    </linearGradient>
+
+    <!-- Energy Sparkle Gradients -->
+    <radialGradient id="i3d-spark-gold" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="45%" stop-color="#FDE047" />
+      <stop offset="100%" stop-color="#F59E0B" />
+    </radialGradient>
+    <radialGradient id="i3d-spark-cyan" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="45%" stop-color="#67E8F9" />
+      <stop offset="100%" stop-color="#0EA5E9" />
+    </radialGradient>
+    <radialGradient id="i3d-spark-pink" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="45%" stop-color="#F9A8D4" />
+      <stop offset="100%" stop-color="#F43F5E" />
+    </radialGradient>
+    <radialGradient id="i3d-spark-mint" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="45%" stop-color="#6EE7B7" />
+      <stop offset="100%" stop-color="#10B981" />
+    </radialGradient>
+  </defs>
+</svg>

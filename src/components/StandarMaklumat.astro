@@ -1,0 +1,148 @@
+---
+import { Image } from "astro:assets";
+import maklumatPpid from "../assets/images/layanan/maklumat-ppid.png";
+import maklumatBalai from "../assets/images/layanan/maklumat-pelayanan.png";
+
+const maklumatPosters = [
+  {
+    title: "Maklumat PPID",
+    alt: "Maklumat Pelayanan Informasi Publik PPID BBPPMPV BMTI",
+    image: maklumatPpid,
+  },
+  {
+    title: "Maklumat Balai",
+    alt: "Maklumat Pelayanan BBPPMPV BMTI",
+    image: maklumatBalai,
+  },
+];
+
+const standarLayananItems = [
+  {
+    title: "Layanan Magang (PKL)",
+    desc: "Standar layanan praktik kerja lapangan...",
+    href: "/layanan-informasi/prosedur-layanan-magang",
+  },
+  {
+    title: "Pelatihan Hybrid",
+    desc: "Standar pelatihan kombinasi daring...",
+    href: "/layanan-informasi/standar-pelayanan#pelatihan-hybrid",
+  },
+  {
+    title: "Pelatihan Tatap Muka",
+    desc: "Standar penyelenggaraan diklat luring...",
+    href: "/layanan-informasi/standar-pelayanan#pelatihan-tatap-muka",
+  },
+  {
+    title: "Pelatihan Daring",
+    desc: "Standar pelatihan vokasi berbasis...",
+    href: "/layanan-informasi/standar-pelayanan#pelatihan-daring",
+  },
+  {
+    title: "Penggunaan Fasilitas",
+    desc: "Standar pemanfaatan sarana lembaga...",
+    href: "/layanan-informasi/standar-pelayanan#penggunaan-fasilitas",
+  },
+  {
+    title: "Kunjungan (Study Tour)",
+    desc: "Standar layanan kunjungan instansi...",
+    href: "/layanan-informasi/standar-pelayanan#layanan-kunjungan",
+  },
+];
+---
+
+<div id="standar-maklumat-pelayanan" class="pt-2 reveal">
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+    <!-- Kolom Kiri: Maklumat Pelayanan (2 Poster Card) -->
+    <div class="lg:col-span-5 relative overflow-hidden rounded-2xl bg-white border border-[#0074b7]/15 shadow-[0_6px_24px_-8px_rgba(0,116,183,0.10)] p-5 sm:p-6 flex flex-col justify-between">
+      <div class="h-1 w-full bg-gradient-to-r from-[#0074b7] via-[#0074b7] to-[#ffd43b] absolute top-0 left-0 right-0" aria-hidden="true" />
+
+      <div class="flex items-center justify-between gap-3 mb-4">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="w-1.5 h-4 rounded-full bg-[#ffd43b] shrink-0" aria-hidden="true"></span>
+          <h3 class="text-base sm:text-lg font-extrabold text-[#103852] tracking-tight truncate">
+            Maklumat Pelayanan
+          </h3>
+        </div>
+        <a
+          href="/layanan-informasi/maklumat-pelayanan"
+          class="text-xs font-bold text-[#0074b7] hover:text-[#103852] inline-flex items-center gap-1 shrink-0 transition-colors"
+        >
+          <span>Lihat Semua</span>
+          <span class="text-[#e6b400] group-hover:translate-x-0.5 transition-transform" aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 flex-1">
+        {
+          maklumatPosters.map((poster) => (
+            <button
+              type="button"
+              data-poster-trigger="true"
+              data-poster-src={poster.image.src}
+              data-poster-alt={poster.alt}
+              data-poster-caption={poster.title}
+              data-poster-group="beranda-maklumat"
+              aria-label={`Perbesar ${poster.title}`}
+              class="group text-left cursor-zoom-in rounded-xl bg-[#f4f8fb] hover:bg-white border border-slate-200/90 hover:border-[#0074b7] hover:shadow-md overflow-hidden flex flex-col justify-between transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ffd43b]"
+            >
+              <div class="p-2 bg-white img-zoom-wrap">
+                <Image
+                  src={poster.image}
+                  alt={poster.alt}
+                  widths={[320, 640]}
+                  sizes="(max-width: 640px) 90vw, 240px"
+                  class="w-full h-auto block rounded-lg"
+                />
+              </div>
+              <div class="px-3 py-2.5 border-t border-slate-200/80 group-hover:border-[#ffd43b]/60 bg-white/80 flex items-center justify-between gap-2">
+                <span class="block text-xs sm:text-[13px] font-bold text-[#103852] group-hover:text-[#0074b7] transition-colors truncate">
+                  {poster.title}
+                </span>
+                <span class="w-2 h-2 rounded-full bg-[#ffd43b] shrink-0" aria-hidden="true"></span>
+              </div>
+            </button>
+          ))
+        }
+      </div>
+    </div>
+
+    <!-- Kolom Kanan: Standar Pelayanan (Grid 3x2) -->
+    <div class="lg:col-span-7 relative overflow-hidden rounded-2xl bg-white border border-[#0074b7]/15 shadow-[0_6px_24px_-8px_rgba(0,116,183,0.10)] p-5 sm:p-6 flex flex-col justify-between">
+      <div class="h-1 w-full bg-gradient-to-r from-[#0074b7] via-[#0074b7] to-[#ffd43b] absolute top-0 left-0 right-0" aria-hidden="true" />
+
+      <div class="flex items-center justify-between gap-3 mb-4">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="w-1.5 h-4 rounded-full bg-[#ffd43b] shrink-0" aria-hidden="true"></span>
+          <h3 class="text-base sm:text-lg font-extrabold text-[#103852] tracking-tight truncate">
+            Standar Pelayanan
+          </h3>
+        </div>
+        <a
+          href="/layanan-informasi/standar-pelayanan"
+          class="text-xs font-bold text-[#0074b7] hover:text-[#103852] inline-flex items-center gap-1 shrink-0 transition-colors"
+        >
+          <span>Lihat Semua</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3 flex-1">
+        {
+          standarLayananItems.map((item) => (
+            <a
+              href={item.href}
+              class="group rounded-xl bg-[#f4f8fb] hover:bg-[#0074b7] border border-slate-200/90 hover:border-[#ffd43b] hover:shadow-md p-3.5 sm:p-4 flex flex-col justify-center transition-all duration-200"
+            >
+              <h4 class="text-xs sm:text-[13px] font-bold text-[#103852] group-hover:text-white truncate transition-colors">
+                {item.title}
+              </h4>
+              <p class="mt-1 text-[11px] text-slate-600 group-hover:text-white/85 truncate transition-colors">
+                {item.desc}
+              </p>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</div>

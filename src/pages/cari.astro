@@ -1,0 +1,126 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+import PageHeader from "../components/PageHeader.astro";
+import { getSearchIndex } from "../data/site";
+import { Search, FileText, FolderOpen, Globe, ArrowUpRight } from "../components/icons";
+
+const searchIndex = getSearchIndex();
+---
+
+<MainLayout
+  title="Pencarian Informasi Publik — PPID BBPPMPV BMTI"
+  description="Direktori pencarian dokumen, regulasi, formulir, laporan, dan layanan informasi publik PPID BBPPMPV BMTI."
+>
+  <PageHeader
+    title="Pencarian Informasi Publik"
+    eyebrow="Direktori PPID"
+    description="Temukan dokumen, regulasi, formulir permohonan, laporan keuangan, serta halaman layanan resmi PPID BBPPMPV BMTI."
+    breadcrumbs={[{ label: "Pencarian" }]}
+  />
+
+  <section class="py-14 sm:py-18 bg-canvas">
+    <div class="container-corporate max-w-4xl space-y-8">
+      <div class="flex items-center gap-3 px-4 py-3 rounded-2xl bg-surface border border-line focus-within:border-ocean-500 focus-within:ring-2 focus-within:ring-ocean-400/25 transition-all">
+        <Search class="w-5 h-5 text-ocean-600 shrink-0" />
+        <input
+          id="page-search-input"
+          type="text"
+          placeholder="Cari dokumen, regulasi, laporan, formulir, atau SOP..."
+          class="w-full min-w-0 flex-1 bg-transparent text-sm sm:text-base text-ink placeholder-ink-subtle focus:outline-none"
+          autocomplete="off"
+        />
+      </div>
+
+      <div id="page-search-results" class="grid grid-cols-1 gap-2.5">
+        {
+          searchIndex.map((item) => (
+            <a
+              href={item.href}
+              target={item.external ? "_blank" : undefined}
+              rel={item.external ? "noopener noreferrer" : undefined}
+              data-page-search-entry
+              data-search-text={`${item.title} ${item.category} ${item.description}`.toLowerCase()}
+              class="card-corporate p-4 sm:p-5 flex items-center justify-between gap-4 hover:border-ocean-200 hover:bg-ocean-50/40 transition-all duration-200 group cursor-pointer"
+            >
+              <div class="flex items-start gap-3.5 min-w-0 flex-1">
+                <div class="w-10 h-10 rounded-xl bg-ocean-50 text-ocean-600 border border-ocean-100 flex items-center justify-center shrink-0 mt-0.5 group-hover:bg-ocean-600 group-hover:text-surface group-hover:border-ocean-600 transition-colors duration-200">
+                  {item.kind === "folder" ? (
+                    <FolderOpen class="w-4 h-4" />
+                  ) : item.external ? (
+                    <Globe class="w-4 h-4" />
+                  ) : (
+                    <FileText class="w-4 h-4" />
+                  )}
+                </div>
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-center gap-2 flex-wrap mb-1">
+                    <span class="inline-flex items-center text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-ocean-50 text-ocean-700 border border-ocean-100">
+                      {item.category}
+                    </span>
+                    {item.external && (
+                      <span class="inline-flex items-center text-[10px] font-semibold text-ink-muted">
+                        Tautan Eksternal
+                      </span>
+                    )}
+                  </div>
+                  <h2 class="text-sm sm:text-base font-bold text-ink group-hover:text-ocean-700 leading-snug transition-colors">
+                    {item.title}
+                  </h2>
+                  <p class="text-xs text-ink-secondary leading-relaxed mt-1 line-clamp-2">{item.description}</p>
+                </div>
+              </div>
+              <div class="w-8 h-8 rounded-lg bg-surface-muted group-hover:bg-ocean-50 text-ink-muted group-hover:text-ocean-600 flex items-center justify-center shrink-0 transition-colors duration-200">
+                <ArrowUpRight class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </div>
+            </a>
+          ))
+        }
+        <div id="page-search-empty" class="hidden py-12 text-center border border-line bg-surface rounded-2xl">
+          <p class="text-sm font-semibold text-ink">Tidak ditemukan dokumen atau halaman yang cocok.</p>
+          <p class="text-xs text-ink-muted mt-1">
+            Silakan gunakan kata kunci lain seperti "DIP", "LHKPN", "RKAKL", "Renstra", "Maklumat", atau "Formulir".
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</MainLayout>
+
+<script>
+  function initPageSearch() {
+    const input = document.getElementById("page-search-input") as HTMLInputElement | null;
+    const entries = document.querySelectorAll<HTMLElement>("[data-page-search-entry]");
+    const emptyState = document.getElementById("page-search-empty");
+
+    const filterEntries = (query: string) => {
+      const q = query.trim().toLowerCase();
+      let visibleCount = 0;
+
+      entries.forEach((el) => {
+        const text = el.getAttribute("data-search-text") || "";
+        if (!q || text.includes(q)) {
+          el.classList.remove("hidden");
+          visibleCount++;
+        } else {
+          el.classList.add("hidden");
+        }
+      });
+
+      if (emptyState) {
+        emptyState.classList.toggle("hidden", visibleCount > 0);
+      }
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    const initialQ = params.get("q") || "";
+    if (input) {
+      input.value = initialQ;
+      filterEntries(initialQ);
+      input.addEventListener("input", () => filterEntries(input.value));
+    }
+  }
+
+  initPageSearch();
+  document.addEventListener("astro:after-swap", initPageSearch);
+</script>
+

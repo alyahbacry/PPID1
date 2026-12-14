@@ -1,0 +1,230 @@
+---
+import {
+  Search,
+  X,
+  FileText,
+  FolderOpen,
+  Globe,
+  ArrowUpRight,
+} from "./icons";
+import Navbar from "./Navbar.astro";
+import { getSearchIndex } from "../data/site";
+
+const searchIndex = getSearchIndex();
+---
+
+<!-- Top Corporate Utility Bar -->
+<div class="bg-ocean-800 text-ink-on-dark-muted text-xs border-b border-white/10">
+  <div class="container-corporate"></div>
+</div>
+
+<!-- Sticky Main Navigation Bar -->
+<Navbar />
+
+<!-- Interactive Global Search Modal -->
+<div
+  id="search-modal"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="search-modal-title"
+  class="fixed inset-0 z-[100] hidden items-start justify-center pt-4 sm:pt-16 pb-4 px-3 sm:px-6 bg-ocean-950/75 backdrop-blur-sm transition-opacity"
+>
+  <div class="w-full max-w-2xl max-h-[calc(100dvh-2rem)] sm:max-h-[82vh] bg-surface rounded-2xl shadow-[0_24px_60px_-15px_rgba(20,33,43,0.38)] border border-line overflow-hidden flex flex-col">
+    <!-- Search Input Header (Single Clean Close Button) -->
+    <div class="px-4 sm:px-5 py-3.5 sm:py-4 border-b border-line flex items-center gap-3 bg-surface shrink-0">
+      <Search class="w-5 h-5 text-ocean-600 shrink-0" />
+      <input
+        id="global-search-input"
+        type="text"
+        placeholder="Cari dokumen, regulasi, formulir, laporan, atau SOP..."
+        class="w-full min-w-0 flex-1 bg-transparent text-ink placeholder-ink-subtle text-sm sm:text-base font-medium focus:outline-none"
+        autocomplete="off"
+      />
+      <button
+        type="button"
+        id="close-search-modal"
+        class="p-2 rounded-xl text-ink-muted hover:text-coral-600 hover:bg-coral-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-ocean-400/50 transition-colors cursor-pointer shrink-0"
+        aria-label="Tutup Pencarian"
+      >
+        <X class="w-5 h-5" />
+      </button>
+    </div>
+
+    <!-- Modal Sub-header Info & Keyboard Shortcut -->
+    <div class="px-4 sm:px-5 py-2.5 bg-surface-muted border-b border-line flex items-center justify-between gap-3 text-[11px] text-ink-muted shrink-0">
+      <span id="search-modal-title" class="font-semibold text-ink truncate">
+        Direktori Pencarian Informasi Publik &amp; Dokumen PPID
+      </span>
+      <div class="flex items-center gap-2.5 shrink-0">
+        <span id="global-search-count" class="font-semibold text-ocean-700">
+          {searchIndex.length} item
+        </span>
+      </div>
+    </div>
+
+    <!-- Search Results List -->
+    <div id="global-search-results" class="flex-1 overflow-y-auto p-2.5 sm:p-3.5 space-y-1.5 bg-surface">
+      {
+        searchIndex.map((item) => (
+          <a
+            href={item.href}
+            target={item.external ? "_blank" : undefined}
+            rel={item.external ? "noopener noreferrer" : undefined}
+            data-search-entry
+            data-search-text={`${item.title} ${item.category} ${item.description}`.toLowerCase()}
+            class="flex items-center justify-between gap-3.5 p-3 sm:p-3.5 rounded-xl bg-surface hover:bg-canvas border border-line/70 hover:border-ocean-200 hover:shadow-xs transition-all duration-200 group cursor-pointer"
+          >
+            <div class="flex items-start gap-3.5 min-w-0 flex-1">
+              <div class="w-10 h-10 rounded-xl bg-ocean-50 text-ocean-600 border border-ocean-100 flex items-center justify-center shrink-0 mt-0.5 group-hover:bg-ocean-600 group-hover:text-surface group-hover:border-ocean-600 transition-colors duration-200">
+                {item.kind === "folder" ? (
+                  <FolderOpen class="w-4 h-4" />
+                ) : item.external ? (
+                  <Globe class="w-4 h-4" />
+                ) : (
+                  <FileText class="w-4 h-4" />
+                )}
+              </div>
+
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-2 flex-wrap mb-1">
+                  <span class="inline-flex items-center text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-ocean-50 text-ocean-700 border border-ocean-100">
+                    {item.category}
+                  </span>
+                  {item.external && (
+                    <span class="inline-flex items-center text-[10px] font-semibold text-ink-muted">
+                      Tautan Eksternal
+                    </span>
+                  )}
+                </div>
+
+                <h4 class="text-sm font-bold text-ink group-hover:text-ocean-700 leading-snug line-clamp-2 sm:line-clamp-1 transition-colors">
+                  {item.title}
+                </h4>
+
+                <p class="text-xs text-ink-secondary leading-relaxed line-clamp-2 sm:line-clamp-1 mt-1">
+                  {item.description}
+                </p>
+              </div>
+            </div>
+
+            <div class="w-8 h-8 rounded-lg bg-surface-muted group-hover:bg-ocean-50 text-ink-muted group-hover:text-ocean-600 flex items-center justify-center shrink-0 transition-colors duration-200">
+              <ArrowUpRight class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </div>
+          </a>
+        ))
+      }
+
+      <div id="global-search-empty" class="hidden py-12 px-4 text-center">
+        <div class="w-11 h-11 rounded-2xl bg-ocean-50 text-ocean-600 flex items-center justify-center mx-auto mb-3">
+          <Search class="w-5 h-5" />
+        </div>
+        <p class="text-sm font-bold text-ink">
+          Tidak ditemukan dokumen atau halaman yang cocok.
+        </p>
+        <p class="text-xs text-ink-muted mt-1 max-w-md mx-auto leading-relaxed">
+          Coba kata kunci lain seperti <span class="font-semibold text-ink">"DIP"</span>, <span class="font-semibold text-ink">"LHKPN"</span>, <span class="font-semibold text-ink">"RKAKL"</span>, <span class="font-semibold text-ink">"Renstra"</span>, <span class="font-semibold text-ink">"Maklumat"</span>, atau <span class="font-semibold text-ink">"Formulir"</span>.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  let cleanupSearchKeydown: (() => void) | null = null;
+
+  function initSearchModal() {
+    if (cleanupSearchKeydown) {
+      cleanupSearchKeydown();
+      cleanupSearchKeydown = null;
+    }
+
+    const modal = document.getElementById("search-modal");
+    const input = document.getElementById("global-search-input") as HTMLInputElement | null;
+    const closeBtn = document.getElementById("close-search-modal");
+    const openBtns = document.querySelectorAll("[data-open-search]");
+    const entries = document.querySelectorAll<HTMLElement>("[data-search-entry]");
+    const emptyState = document.getElementById("global-search-empty");
+    const countEl = document.getElementById("global-search-count");
+
+    const filterEntries = (query: string) => {
+      const q = query.trim().toLowerCase();
+      let visibleCount = 0;
+
+      entries.forEach((el) => {
+        const text = el.getAttribute("data-search-text") || "";
+        if (!q || text.includes(q)) {
+          el.classList.remove("hidden");
+          visibleCount++;
+        } else {
+          el.classList.add("hidden");
+        }
+      });
+
+      if (countEl) {
+        countEl.textContent = `${visibleCount} item`;
+      }
+
+      if (emptyState) {
+        emptyState.classList.toggle("hidden", visibleCount > 0);
+      }
+    };
+
+    const openModal = (initialQuery = "") => {
+      if (!modal) return;
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      document.body.style.overflow = "hidden";
+      if (input) {
+        if (initialQuery) {
+          input.value = initialQuery;
+          filterEntries(initialQuery);
+        } else {
+          filterEntries(input.value);
+        }
+        setTimeout(() => input.focus(), 50);
+      }
+    };
+
+    const closeModal = () => {
+      if (!modal) return;
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      document.body.style.overflow = "";
+    };
+
+    openBtns.forEach((btn) => {
+      btn.addEventListener("click", () => openModal());
+    });
+
+    closeBtn?.addEventListener("click", closeModal);
+
+    modal?.addEventListener("click", (e) => {
+      if (e.target === modal) closeModal();
+    });
+
+    input?.addEventListener("input", () => {
+      filterEntries(input.value);
+    });
+
+    entries.forEach((entry) => {
+      if (!entry.getAttribute("target")) {
+        entry.addEventListener("click", closeModal);
+      }
+    });
+
+    const handleKeydown = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        openModal();
+      } else if (e.key === "Escape" && modal && !modal.classList.contains("hidden")) {
+        closeModal();
+      }
+    };
+
+    window.addEventListener("keydown", handleKeydown);
+    cleanupSearchKeydown = () => window.removeEventListener("keydown", handleKeydown);
+  }
+
+  initSearchModal();
+  document.addEventListener("astro:after-swap", initSearchModal);
+</script>

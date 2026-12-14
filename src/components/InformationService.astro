@@ -1,0 +1,860 @@
+---
+import { Image } from "astro:assets";
+import logoLapor from "../assets/images/kanal/logo-lapor.png";
+import logoInaproc from "../assets/images/kanal/logo-inaproc.png";
+import logoUkpbj from "../assets/images/kanal/logo-ukpbj.png";
+import logoRumahPendidikan from "../assets/images/kanal/logo-rumah-pendidikan.png";
+import logoBmti from "../assets/images/brand/logo-bmti.png";
+import logoKemendikdasmen from "../assets/images/brand/logo-kemendikdasmen1.png";
+import logoTutWuri from "../assets/images/brand/tut-wuri-handayani.png";
+
+const mainServiceCards = [
+  {
+    title: "Permohonan Informasi Publik",
+    description:
+      "Layanan permintaan informasi satu pintu melalui ULP BBPPMPV BMTI secara langsung maupun daring.",
+    icon: "file-check",
+    procedureHref: "/layanan-informasi/prosedur-permintaan-informasi",
+    directLinks: [
+      {
+        label: "Formulir Online Permintaan Informasi",
+        href: "https://docs.google.com/forms/d/e/1FAIpQLSfZH6eWc5zwnniOs0-jn6siXyABt5-eW2W5RrUSy0eSHoRJbQ/viewform",
+        external: true,
+      },
+      {
+        label: "Formulir Offline Permintaan Informasi",
+        href: "https://drive.google.com/file/d/1SJNJKotv7UxxFmR9WUxR1A8ICWHIjovl/view",
+        external: true,
+      },
+      {
+        label: "Formulir Offline Bermaterai",
+        href: "https://drive.google.com/file/d/1CjpifH_ZxU0BLoSN4tFJNkYxEJlDkpP8/view",
+        external: true,
+      },
+    ],
+  },
+  {
+    title: "Pengajuan Keberatan Informasi",
+    description:
+      "Pengajuan keberatan tertulis kepada Atasan PPID apabila tanggapan permohonan dinilai belum sesuai.",
+    icon: "shield-alert",
+    procedureHref: "/layanan-informasi/prosedur-pengajuan-keberatan",
+    directLinks: [
+      {
+        label: "Form Online Keberatan Informasi",
+        href: "https://docs.google.com/forms/d/170FUxSNhSmZuMIt3RAiSTl3qYsUImNLQgUT97cEvsM8/viewform",
+        external: true,
+      },
+      {
+        label: "Form Offline Keberatan",
+        href: "https://drive.google.com/drive/u/1/folders/1ZDbuIZpV6Fg0AgcUPl_qbKzM9PZra83e",
+        external: true,
+      },
+    ],
+  },
+  {
+    title: "Penyelesaian Sengketa Informasi",
+    description:
+      "Pengajuan sengketa ke Komisi Informasi Pusat melalui mediasi atau adjudikasi nonlitigasi.",
+    icon: "scale",
+    procedureHref: "/layanan-informasi/prosedur-penyelesaian-sengketa",
+    directLinks: [
+      {
+        label: "Registrasi Sengketa (SIMSI KIP)",
+        href: "https://simsi.komisiinformasi.go.id/register",
+        external: true,
+      },
+      {
+        label: "Portal Resmi SIMSI Komisi Informasi",
+        href: "https://simsi.komisiinformasi.go.id/",
+        external: true,
+      },
+    ],
+  },
+  {
+    title: "Pengaduan Wewenang & WBS",
+    description:
+      "Saluran pelaporan pelanggaran dan penyalahgunaan wewenang dengan jaminan kerahasiaan pelapor.",
+    icon: "megaphone",
+    procedureHref: "/layanan-informasi/prosedur-pengaduan-via-wbs",
+    directLinks: [
+      {
+        label: "WBS Kemendikdasmen",
+        href: "https://wbs.kemendikdasmen.go.id/",
+        external: true,
+      },
+      {
+        label: "Posko Pengaduan Itjen",
+        href: "https://pengaduan-bmti.vercel.app/pengaduan",
+        external: true,
+      },
+      {
+        label: "Layanan & Form Pengaduan STPP",
+        href: "https://pengaduan-bmti.vercel.app/pengaduan",
+        external: true,
+      },
+    ],
+  },
+];
+
+const magangCard = {
+  eyebrow: "Standar Pelayanan Publik",
+  title: "Layanan Magang & Pelatihan",
+  description:
+    "Pedoman standar layanan publik yang transparan dan akuntabel di lingkungan BBPPMPV BMTI mencakup magang (PKL), pelatihan, hingga pemanfaatan fasilitas.",
+  procedureHref: "/layanan-informasi/standar-pelayanan",
+  directLinks: [
+    {
+      label: "Layanan Magang (PKL)",
+      href: "/layanan-informasi/prosedur-layanan-magang",
+      featured: true,
+    },
+    {
+      label: "Pelatihan Hybrid",
+      href: "/layanan-informasi/standar-pelayanan#pelatihan-hybrid",
+    },
+    {
+      label: "Pelatihan Tatap Muka",
+      href: "/layanan-informasi/standar-pelayanan#pelatihan-tatap-muka",
+    },
+    {
+      label: "Pelatihan Daring",
+      href: "/layanan-informasi/standar-pelayanan#pelatihan-daring",
+    },
+    {
+      label: "Layanan Penggunaan Fasilitas Lembaga",
+      href: "/layanan-informasi/standar-pelayanan#penggunaan-fasilitas",
+    },
+    {
+      label: "Layanan Kunjungan (Study Tour)",
+      href: "/layanan-informasi/standar-pelayanan#layanan-kunjungan",
+    },
+    {
+      label: "Layanan Prioritas",
+      href: "/layanan-informasi/standar-pelayanan#layanan-prioritas",
+    },
+  ],
+};
+
+const integratedChannels = [
+  {
+    id: "wbs",
+    name: "Whistle Blowing System",
+    domain: "wbs.kemendikdasmen.go.id",
+    desc: "Saluran pelaporan pelanggaran dan penyalahgunaan wewenang dengan jaminan kerahasiaan identitas pelapor.",
+    href: "https://wbs.kemendikdasmen.go.id/",
+    external: true,
+  },
+  {
+    id: "lapor",
+    name: "SP4N-LAPOR!",
+    domain: "lapor.go.id",
+    desc: "Layanan aspirasi dan pengaduan online rakyat yang terintegrasi secara nasional.",
+    href: "https://www.lapor.go.id/",
+    external: true,
+  },
+  {
+    id: "eppid",
+    name: "e-PPID Mobile",
+    domain: "Aplikasi PPID BMTI (.APK)",
+    desc: "Akses cepat permohonan informasi publik dan pemantauan status layanan melalui perangkat Android BMTI.",
+    href: "https://drive.google.com/drive/folders/1c3b7nI9G-t9cI9s5-E9J-o9a-L8x-R9Q",
+    external: true,
+  },
+  {
+    id: "ult",
+    name: "ULT Kemendikdasmen",
+    domain: "ult.kemendikdasmen.go.id",
+    desc: "Pusat konsultasi, bantuan daring, dan layanan informasi resmi Kementerian Pendidikan Dasar dan Menengah.",
+    href: "https://ult.kemendikdasmen.go.id/",
+    external: true,
+  },
+  {
+    id: "ppid-kemendikdasmen",
+    name: "PPID Kemendikdasmen",
+    domain: "ppid.kemendikdasmen.go.id",
+    desc: "Portal layanan informasi publik terpadu Kementerian Pendidikan Dasar dan Menengah.",
+    href: "https://ppid.kemendikdasmen.go.id/",
+    external: true,
+  },
+  {
+    id: "ppid-vokasi",
+    name: "PPID Vokasi",
+    domain: "ppidvokasi.kemdikbud.go.id",
+    desc: "Layanan akses informasi dan dokumentasi publik di lingkungan Pendidikan Vokasi.",
+    href: "https://ppidvokasi.kemdikbud.go.id/",
+    external: true,
+  },
+  {
+    id: "lpse",
+    name: "Layanan Pengadaan Secara Elektronik (LPSE)",
+    domain: "spse.inaproc.id/kemendikdasmen",
+    desc: "Sistem layanan pengadaan barang dan jasa pemerintah secara elektronik yang transparan dan akuntabel.",
+    href: "https://spse.inaproc.id/kemendikdasmen/",
+    external: true,
+  },
+  {
+    id: "ukpbj",
+    name: "UKPBJ Kemendikdasmen",
+    domain: "ukpbj.kemendikdasmen.go.id",
+    desc: "Pusat pembinaan, pengelolaan, dan layanan pengadaan barang/jasa di lingkungan Kemendikdasmen.",
+    href: "https://ukpbj.kemendikdasmen.go.id/",
+    external: true,
+  },
+  {
+    id: "rumah-pendidikan",
+    name: "Rumah Pendidikan",
+    domain: "rumah.pendidikan.go.id",
+    desc: "Platform layanan digital terintegrasi untuk mendukung ekosistem pendidikan nasional.",
+    href: "https://rumah.pendidikan.go.id/",
+    external: true,
+  },
+  {
+    id: "casn",
+    name: "CASN Kemendikdasmen",
+    domain: "casn.kemendikdasmen.go.id",
+    desc: "Kanal resmi informasi rekrutmen dan seleksi Calon Aparatur Sipil Negara Kemendikdasmen.",
+    href: "https://casn.kemendikdasmen.go.id/",
+    external: true,
+  },
+];
+---
+
+<section id="layanan-informasi" class="bg-[#f4f8fb] relative">
+  <!-- BAGIAN ATAS: Layanan Informasi Publik -->
+  <div class="pt-16 sm:pt-20 pb-16 sm:pb-20 bg-gradient-to-b from-[#005a8e] via-[#0066a1] to-[#005382] relative overflow-hidden">
+    <div
+      class="pointer-events-none absolute -top-48 right-0 w-[520px] h-[520px] rounded-full bg-[#ffd43b]/12 blur-[160px]"
+      aria-hidden="true"
+    ></div>
+    <div
+      class="pointer-events-none absolute -bottom-40 -left-24 w-[420px] h-[420px] rounded-full bg-[#38bdf8]/15 blur-[140px]"
+      aria-hidden="true"
+    ></div>
+
+    <div class="container-corporate relative z-10 space-y-8">
+      <!-- Header Section -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5 pb-5 border-b border-white/15">
+        <div class="max-w-2xl">
+          <span class="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em] text-[#ffd43b] mb-2">
+            <span class="w-4 h-[2px] bg-[#ffd43b] rounded-full"></span>
+            <span>Layanan Satu Pintu</span>
+          </span>
+          <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight">
+            Layanan Informasi Publik
+          </h2>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+          <a
+            href="/layanan-informasi"
+            class="btn-primary group/cta inline-flex items-center gap-2 rounded-lg !bg-[#ffd43b] hover:!bg-white !border !border-[#ffd43b] !text-[#103852] hover:!text-[#0074b7] !py-2 !px-4 !text-xs sm:!text-sm font-semibold shadow-sm transition-colors"
+          >
+            <span>Pusat Layanan</span>
+            <svg class="w-4 h-4 transition-transform duration-200 group-hover/cta:translate-x-0.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14"></path>
+              <path d="m12 5 7 7-7 7"></path>
+            </svg>
+          </a>
+
+          <a
+            href="/layanan-informasi/standar-pelayanan"
+            class="group/badge inline-flex items-center gap-2 rounded-lg py-2 px-4 text-xs sm:text-sm font-semibold bg-white/12 hover:bg-white/20 text-white border border-white/25 hover:border-[#ffd43b]/70 transition-colors"
+          >
+            <span class="relative w-5 h-5 inline-flex items-center justify-center shrink-0">
+              <span class="sparkle-dot-a w-1.5 h-1.5 rounded-full bg-[#ffd43b] -top-0.5 -right-0.5 absolute" aria-hidden="true"></span>
+              <svg viewBox="0 0 36 36" class="w-5 h-5 overflow-visible transition-transform duration-300 group-hover/badge:scale-110 group-hover/badge:-rotate-6" aria-hidden="true">
+                <defs>
+                  <linearGradient id="grad-hdr-medal" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#fff3a1" />
+                    <stop offset="50%" stop-color="#ffd43b" />
+                    <stop offset="100%" stop-color="#f97316" />
+                  </linearGradient>
+                  <linearGradient id="grad-hdr-ribbon" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#38bdf8" />
+                    <stop offset="100%" stop-color="#0284c7" />
+                  </linearGradient>
+                </defs>
+                <path d="M12 21l-3 11 9-5 9 5-3-11" fill="url(#grad-hdr-ribbon)" />
+                <circle cx="18" cy="13" r="9.5" fill="url(#grad-hdr-medal)" stroke="#ffffff" stroke-width="1.2" />
+                <path d="M13.5 9.5a6 6 0 0 1 5.5-2.5" stroke="#ffffff" stroke-opacity="0.75" stroke-width="1.6" stroke-linecap="round" fill="none" />
+              </svg>
+            </span>
+            <span>Standar Pelayanan</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Grid Utama -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        {
+          mainServiceCards.map((service) => (
+            <div class="group rounded-2xl p-5 sm:p-6 bg-[#004973]/80 hover:bg-[#0074b7] shadow-sm hover:shadow-[0_14px_30px_-10px_rgba(0,36,58,0.45)] transition-all duration-200 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center gap-3 mb-2.5">
+                  <!-- Wadah Ikon 3D Bergradasi dengan Partikel & Bayangan -->
+                  <div class="relative w-11 h-11 flex items-center justify-center shrink-0">
+                    <span
+                      class="absolute -bottom-0.5 w-7 h-2 rounded-full bg-black/30 blur-[2px] transition-all duration-300 group-hover:w-8 group-hover:bg-black/40"
+                      aria-hidden="true"
+                    ></span>
+                    <span
+                      class="sparkle-dot-a absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-[#ffd43b] shadow-[0_0_8px_#ffd43b]"
+                      aria-hidden="true"
+                    ></span>
+                    <span
+                      class="sparkle-dot-b absolute bottom-0.5 -left-1 w-1.5 h-1.5 rounded-full bg-[#38bdf8] shadow-[0_0_6px_#38bdf8]"
+                      aria-hidden="true"
+                    ></span>
+
+                    {service.icon === "file-check" && (
+                      <svg viewBox="0 0 64 64" class="w-10 h-10 overflow-visible transition-transform duration-300 group-hover:-translate-y-1 group-hover:scale-105" aria-hidden="true">
+                        <defs>
+                          <linearGradient id="grad-doc-3d" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#7dd3fc" />
+                            <stop offset="55%" stop-color="#0284c7" />
+                            <stop offset="100%" stop-color="#003d61" />
+                          </linearGradient>
+                          <linearGradient id="grad-check-badge" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#fff3a1" />
+                            <stop offset="55%" stop-color="#ffd43b" />
+                            <stop offset="100%" stop-color="#f59e0b" />
+                          </linearGradient>
+                        </defs>
+                        <path d="M16 9h20l12 12v32a4 4 0 0 1-4 4H16a4 4 0 0 1-4-4V13a4 4 0 0 1 4-4Z" fill="url(#grad-doc-3d)" stroke="#e0f2fe" stroke-width="1.4" />
+                        <path d="M36 9v12h12" fill="#bae6fd" fill-opacity="0.45" stroke="#e0f2fe" stroke-width="1.4" stroke-linejoin="round" />
+                        <path d="M18 14h11" stroke="#ffffff" stroke-opacity="0.7" stroke-width="2" stroke-linecap="round" />
+                        <circle cx="43" cy="43" r="11" fill="url(#grad-check-badge)" stroke="#ffffff" stroke-width="1.4" />
+                        <path d="M38.5 43l3 3 6-6" stroke="#103852" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+                        <path d="M54 11l1.1 2.2L57.3 14.3l-2.2 1.1L54 17.6l-1.1-2.2-2.2-1.1 2.2-1.1L54 11Z" fill="#ffd43b" />
+                      </svg>
+                    )}
+
+                    {service.icon === "shield-alert" && (
+                      <svg viewBox="0 0 64 64" class="w-10 h-10 overflow-visible transition-transform duration-300 group-hover:-translate-y-1 group-hover:scale-105" aria-hidden="true">
+                        <defs>
+                          <linearGradient id="grad-alert-shield" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#fda4af" />
+                            <stop offset="50%" stop-color="#f43f5e" />
+                            <stop offset="100%" stop-color="#9f1239" />
+                          </linearGradient>
+                          <linearGradient id="grad-alert-gold" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#fff3a1" />
+                            <stop offset="100%" stop-color="#ffd43b" />
+                          </linearGradient>
+                        </defs>
+                        <path d="M32 9l18 6.5v14c0 11.4-7.6 20.8-18 24.5-10.4-3.7-18-13.1-18-24.5v-14L32 9Z" fill="url(#grad-alert-shield)" stroke="#ffe4e6" stroke-width="1.4" />
+                        <path d="M20 19l11-4" stroke="#ffffff" stroke-opacity="0.7" stroke-width="2" stroke-linecap="round" />
+                        <path d="M32 22v12" stroke="url(#grad-alert-gold)" stroke-width="4.2" stroke-linecap="round" />
+                        <circle cx="32" cy="41.5" r="2.6" fill="url(#grad-alert-gold)" />
+                        <circle cx="53" cy="13" r="2.2" fill="#ffd43b" />
+                      </svg>
+                    )}
+
+                    {service.icon === "scale" && (
+                      <svg viewBox="0 0 64 64" class="w-10 h-10 overflow-visible transition-transform duration-300 group-hover:-translate-y-1 group-hover:scale-105" aria-hidden="true">
+                        <defs>
+                          <linearGradient id="grad-scale-beam" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#fff3a1" />
+                            <stop offset="50%" stop-color="#ffd43b" />
+                            <stop offset="100%" stop-color="#f59e0b" />
+                          </linearGradient>
+                          <linearGradient id="grad-scale-pan" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#7dd3fc" />
+                            <stop offset="100%" stop-color="#0284c7" />
+                          </linearGradient>
+                        </defs>
+                        <path d="M32 10v42M21 52h22M15 19h34" stroke="url(#grad-scale-beam)" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+                        <circle cx="32" cy="11" r="3.5" fill="#ffd43b" />
+                        <path d="M15 19l-6 12h12l-6-12Z" fill="url(#grad-scale-pan)" stroke="#e0f2fe" stroke-width="1.2" stroke-linejoin="round" />
+                        <path d="M49 19l-6 12h12l-6-12Z" fill="url(#grad-scale-pan)" stroke="#e0f2fe" stroke-width="1.2" stroke-linejoin="round" />
+                        <path d="M53 11l1 2 2 1-2 1-1 2-1-2-2-1 2-1 1-2Z" fill="#7dd3fc" />
+                      </svg>
+                    )}
+
+                    {service.icon === "megaphone" && (
+                      <svg viewBox="0 0 64 64" class="w-10 h-10 overflow-visible transition-transform duration-300 group-hover:-translate-y-1 group-hover:scale-105" aria-hidden="true">
+                        <defs>
+                          <linearGradient id="grad-horn-3d" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#fff3a1" />
+                            <stop offset="50%" stop-color="#ffd43b" />
+                            <stop offset="100%" stop-color="#f97316" />
+                          </linearGradient>
+                          <linearGradient id="grad-wave-3d" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#7dd3fc" />
+                            <stop offset="100%" stop-color="#38bdf8" />
+                          </linearGradient>
+                        </defs>
+                        <path d="M17 34v12a4 4 0 0 0 4 4h3l2-13" fill="#0284c7" stroke="#e0f2fe" stroke-width="1.2" />
+                        <path d="M13 28l31-12v28L13 35v-7Z" fill="url(#grad-horn-3d)" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round" />
+                        <path d="M18 28l21-8" stroke="#ffffff" stroke-opacity="0.7" stroke-width="2" stroke-linecap="round" />
+                        <path d="M50 22c2.5 2.4 2.5 7.6 0 10M54 18c4 4 4 14 0 18" stroke="url(#grad-wave-3d)" stroke-width="2.6" stroke-linecap="round" fill="none" />
+                      </svg>
+                    )}
+                  </div>
+
+                  <h3 class="text-base sm:text-lg font-bold text-white leading-snug tracking-tight">
+                    {service.title}
+                  </h3>
+                </div>
+
+                <p class="text-xs sm:text-[13px] text-white/85 leading-relaxed mb-4">
+                  {service.description}
+                </p>
+
+                <div class="divide-y divide-white/15 border-y border-white/15">
+                  {service.directLinks.map((dl) => (
+                    <a
+                      href={dl.href}
+                      target={dl.external ? "_blank" : undefined}
+                      rel={dl.external ? "noopener noreferrer" : undefined}
+                      class="flex items-center justify-between gap-3 py-2.5 text-xs sm:text-[13px] font-medium text-white/90 hover:text-[#ffd43b] transition-colors group/link cursor-pointer"
+                    >
+                      <span class="truncate group-hover/link:translate-x-1 transition-transform duration-200">
+                        {dl.label}
+                      </span>
+                      <svg class="w-4 h-4 text-[#ffd43b] shrink-0 transition-transform duration-200 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M7 17 17 7"></path>
+                        <path d="M7 7h10v10"></path>
+                      </svg>
+                    </a>
+                  ))}
+                </div>
+              </div>
+
+              <div class="mt-4 flex items-center justify-end">
+                <a
+                  href={service.procedureHref}
+                  class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#ffd43b] hover:text-white group/btn transition-colors cursor-pointer"
+                >
+                  <span>Lihat Detail Layanan</span>
+                  <svg class="w-3.5 h-3.5 transition-transform group-hover/btn:translate-x-1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14"></path>
+                    <path d="m12 5 7 7-7 7"></path>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          ))
+        }
+
+        <!-- KARTU KHUSUS: Layanan Magang & Pelatihan -->
+        <div class="col-span-full rounded-2xl p-5 sm:p-6 bg-[#004973]/80 hover:bg-[#0074b7] shadow-sm hover:shadow-[0_14px_30px_-10px_rgba(0,36,58,0.45)] transition-all duration-200">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
+            <div class="lg:col-span-5 flex flex-col justify-between lg:border-r lg:border-white/15 lg:pr-7">
+              <div>
+                <span class="inline-block text-[11px] font-bold uppercase tracking-widest text-[#ffd43b] mb-2">
+                  {magangCard.eyebrow}
+                </span>
+
+                <div class="flex items-center gap-3 mb-2.5">
+                  <!-- Ikon 3D Topi Akademik / Pelatihan -->
+                  <div class="relative w-11 h-11 flex items-center justify-center shrink-0">
+                    <span
+                      class="absolute -bottom-0.5 w-7 h-2 rounded-full bg-black/30 blur-[2px]"
+                      aria-hidden="true"
+                    ></span>
+                    <span
+                      class="sparkle-dot-a absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-[#ffd43b] shadow-[0_0_8px_#ffd43b]"
+                      aria-hidden="true"
+                    ></span>
+                    <span
+                      class="sparkle-dot-b absolute bottom-0.5 -left-1 w-1.5 h-1.5 rounded-full bg-[#38bdf8] shadow-[0_0_6px_#38bdf8]"
+                      aria-hidden="true"
+                    ></span>
+                    <svg viewBox="0 0 64 64" class="w-10 h-10 overflow-visible transition-transform duration-300 hover:-translate-y-1 hover:scale-105" aria-hidden="true">
+                      <defs>
+                        <linearGradient id="grad-cap-top" x1="0" y1="0" x2="1" y2="1">
+                          <stop offset="0%" stop-color="#7dd3fc" />
+                          <stop offset="55%" stop-color="#0284c7" />
+                          <stop offset="100%" stop-color="#003d61" />
+                        </linearGradient>
+                        <linearGradient id="grad-cap-tassel" x1="0" y1="0" x2="1" y2="1">
+                          <stop offset="0%" stop-color="#fff3a1" />
+                          <stop offset="50%" stop-color="#ffd43b" />
+                          <stop offset="100%" stop-color="#f97316" />
+                        </linearGradient>
+                      </defs>
+                      <path d="M18 32v10c0 5 6.3 9 14 9s14-4 14-9V32" fill="#005a8e" stroke="#bae6fd" stroke-width="1.3" />
+                      <path d="M32 14L6 26l26 12 26-12-26-12Z" fill="url(#grad-cap-top)" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round" />
+                      <path d="M14 25l18-8" stroke="#ffffff" stroke-opacity="0.7" stroke-width="2" stroke-linecap="round" />
+                      <path d="M52 26v13" stroke="url(#grad-cap-tassel)" stroke-width="3" stroke-linecap="round" />
+                      <circle cx="52" cy="41.5" r="3" fill="url(#grad-cap-tassel)" />
+                    </svg>
+                  </div>
+
+                  <h3 class="text-base sm:text-lg font-bold text-white leading-snug tracking-tight">
+                    {magangCard.title}
+                  </h3>
+                </div>
+
+                <p class="text-xs sm:text-[13px] text-white/85 leading-relaxed">
+                  {magangCard.description}
+                </p>
+              </div>
+
+              <div class="mt-4 pt-3.5 border-t border-white/15">
+                <a
+                  href={magangCard.procedureHref}
+                  class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#ffd43b] hover:text-white group/btn transition-colors cursor-pointer"
+                >
+                  <span>Lihat Semua Standar Pelayanan</span>
+                  <svg class="w-3.5 h-3.5 transition-transform group-hover/btn:translate-x-1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14"></path>
+                    <path d="m12 5 7 7-7 7"></path>
+                  </svg>
+                </a>
+              </div>
+            </div>
+
+            <div class="lg:col-span-7 flex flex-col justify-center">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 border-t border-white/15">
+                {magangCard.directLinks.map((dl) => (
+                  <a
+                    href={dl.href}
+                    class:list={[
+                      "flex items-center justify-between gap-3 py-2.5 border-b border-white/15 text-xs sm:text-[13px] font-medium text-white/90 hover:text-[#ffd43b] transition-colors group/link cursor-pointer",
+                      dl.featured && "sm:col-span-2",
+                    ]}
+                  >
+                    <span class="flex items-center gap-2 leading-snug group-hover/link:translate-x-1 transition-transform duration-200">
+                      {dl.featured && (
+                        <span class="w-2 h-2 rounded-full bg-[#ffd43b] shadow-[0_0_8px_#ffd43b] shrink-0" title="Layanan Utama"></span>
+                      )}
+                      <span class={dl.featured ? "font-semibold text-white group-hover/link:text-[#ffd43b]" : ""}>
+                        {dl.label}
+                      </span>
+                    </span>
+                    <svg class="w-4 h-4 text-[#ffd43b] shrink-0 transition-transform duration-200 group-hover/link:translate-x-0.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M5 12h14"></path>
+                      <path d="m12 5 7 7-7 7"></path>
+                    </svg>
+                  </a>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BAGIAN BAWAH: Kanal Layanan Terintegrasi -->
+  <div id="kanal-layanan-section" class="pt-16 sm:pt-20 pb-20 sm:pb-24 bg-[#f4f8fb] border-t border-[#0074b7]/15 relative">
+    <div class="container-corporate">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
+        <!-- KOLOM KIRI: Daftar Navigasi Kanal Tetap Diam Saat Di-scroll -->
+        <div id="kanal-left-wrapper" class="lg:col-span-5 relative">
+          <div id="kanal-left-pinned" class="lg:sticky lg:top-28 space-y-4">
+            <div class="space-y-1.5">
+              <div class="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em] text-[#0074b7]">
+                <span class="w-4 h-[2.5px] bg-[#ffd43b] rounded-full"></span>
+                <span>SINERGI LAYANAN</span>
+              </div>
+              <h3 class="text-xl sm:text-2xl lg:text-[26px] font-extrabold text-[#103852] tracking-tight">
+                Kanal Layanan Terintegrasi
+              </h3>
+            </div>
+
+            <nav aria-label="Navigasi Kanal Layanan" class="flex flex-col space-y-0.5 border-l-2 border-slate-200">
+              {
+                integratedChannels.map((ch, idx) => (
+                  <button
+                    type="button"
+                    data-channel-nav={idx}
+                    data-target={`channel-card-${ch.id}`}
+                    class:list={[
+                      "channel-nav-btn relative -ml-[2px] pl-3.5 py-1.5 text-left text-sm sm:text-[15px] font-semibold tracking-tight leading-snug border-l-2 transition-all duration-200 cursor-pointer",
+                      idx === 0
+                        ? "border-[#0074b7] text-[#0074b7] bg-[#0074b7]/[0.06] rounded-r-md"
+                        : "border-transparent text-slate-600 hover:text-[#103852] hover:border-[#ffd43b]",
+                    ]}
+                  >
+                    {ch.name}
+                  </button>
+                ))
+              }
+            </nav>
+          </div>
+        </div>
+
+        <!-- KOLOM KANAN: Tumpukan Card Compact -->
+        <div class="lg:col-span-7 space-y-3.5">
+          {
+            integratedChannels.map((ch, idx) => (
+              <a
+                id={`channel-card-${ch.id}`}
+                data-channel-card={idx}
+                href={ch.href}
+                target={ch.external ? "_blank" : undefined}
+                rel={ch.external ? "noopener noreferrer" : undefined}
+                class="group scroll-mt-28 block rounded-xl p-4 sm:p-5 bg-white border border-slate-200/90 hover:border-[#0074b7]/50 shadow-[0_2px_8px_-2px_rgba(0,116,183,0.06)] hover:shadow-[0_12px_26px_-10px_rgba(0,116,183,0.18)] transition-all duration-200 cursor-pointer"
+              >
+                <!-- Baris Atas: Logo + Judul + Domain di Kiri, Tanda Panah di Kanan -->
+                <div class="flex items-center justify-between gap-3">
+                  <div class="flex items-center gap-3 min-w-0">
+                    <!-- Wadah Logo Compact -->
+                    <div
+                      class:list={[
+                        "h-10 rounded-lg bg-white border border-slate-200 group-hover:border-[#ffd43b] flex items-center justify-center shrink-0 transition-colors",
+                        ["lapor", "lpse", "ukpbj", "rumah-pendidikan"].includes(ch.id)
+                          ? "px-2.5"
+                          : "w-10 p-1.5",
+                      ]}
+                    >
+                      {ch.id === "wbs" && (
+                        <Image
+                          src={logoKemendikdasmen}
+                          alt="Logo WBS Kemendikdasmen"
+                          class="h-7 w-7 object-contain"
+                        />
+                      )}
+
+                      {ch.id === "lapor" && (
+                        <Image
+                          src={logoLapor}
+                          alt="Logo SP4N-LAPOR!"
+                          class="h-5 w-auto max-w-[100px] object-contain"
+                        />
+                      )}
+
+                      {ch.id === "eppid" && (
+                        <Image
+                          src={logoBmti}
+                          alt="Logo e-PPID Mobile BBPPMPV BMTI"
+                          class="h-7 w-7 object-contain"
+                        />
+                      )}
+
+                      {ch.id === "ult" && (
+                        <Image
+                          src={logoKemendikdasmen}
+                          alt="Logo ULT Kemendikdasmen"
+                          class="h-7 w-7 object-contain"
+                        />
+                      )}
+
+                      {ch.id === "ppid-kemendikdasmen" && (
+                        <Image
+                          src={logoKemendikdasmen}
+                          alt="Logo PPID Kemendikdasmen"
+                          class="h-7 w-7 object-contain"
+                        />
+                      )}
+
+                      {ch.id === "ppid-vokasi" && (
+                        <Image
+                          src={logoTutWuri}
+                          alt="Logo PPID Vokasi"
+                          class="h-7 w-7 object-contain"
+                        />
+                      )}
+
+                      {ch.id === "lpse" && (
+                        <Image
+                          src={logoInaproc}
+                          alt="Logo INAPROC SPSE LPSE"
+                          class="h-6 w-auto max-w-[110px] object-contain"
+                        />
+                      )}
+
+                      {ch.id === "ukpbj" && (
+                        <Image
+                          src={logoUkpbj}
+                          alt="Logo UKPBJ Kemendikdasmen"
+                          class="h-6 w-auto max-w-[110px] object-contain"
+                        />
+                      )}
+
+                      {ch.id === "rumah-pendidikan" && (
+                        <Image
+                          src={logoRumahPendidikan}
+                          alt="Logo Rumah Pendidikan"
+                          class="h-6 w-auto max-w-[110px] object-contain"
+                        />
+                      )}
+
+                      {ch.id === "casn" && (
+                        <Image
+                          src={logoKemendikdasmen}
+                          alt="Logo CASN Kemendikdasmen"
+                          class="h-7 w-7 object-contain"
+                        />
+                      )}
+                    </div>
+
+                    <div class="min-w-0">
+                      <h4 class="text-sm sm:text-base font-bold text-[#103852] group-hover:text-[#0074b7] tracking-tight leading-snug truncate transition-colors">
+                        {ch.name}
+                      </h4>
+                      <span class="block text-[11px] font-mono text-slate-500 truncate">
+                        {ch.domain}
+                      </span>
+                    </div>
+                  </div>
+
+                  <svg
+                    class="w-4 h-4 text-[#0074b7] group-hover:text-[#f59e0b] shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M7 17 17 7"></path>
+                    <path d="M7 7h10v10"></path>
+                  </svg>
+                </div>
+
+                <!-- Deskripsi Singkat -->
+                <p class="mt-2.5 text-xs sm:text-[13px] text-slate-600 leading-relaxed">
+                  {ch.desc}
+                </p>
+              </a>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .sparkle-dot-a {
+    animation: floatSparkleA 3.1s ease-in-out infinite;
+  }
+
+  .sparkle-dot-b {
+    animation: floatSparkleB 3.7s ease-in-out 0.9s infinite;
+  }
+
+  @keyframes floatSparkleA {
+    0%, 100% {
+      transform: translateY(0px) scale(1);
+      opacity: 0.95;
+    }
+    50% {
+      transform: translateY(-3px) scale(1.25);
+      opacity: 0.55;
+    }
+  }
+
+  @keyframes floatSparkleB {
+    0%, 100% {
+      transform: translateY(0px) scale(1);
+      opacity: 0.85;
+    }
+    50% {
+      transform: translateY(3px) scale(1.2);
+      opacity: 0.5;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sparkle-dot-a,
+    .sparkle-dot-b {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  function initKanalLayananSticky() {
+    const leftWrapper = document.getElementById("kanal-left-wrapper");
+    const leftPinned = document.getElementById("kanal-left-pinned");
+    const navButtons = document.querySelectorAll<HTMLButtonElement>("[data-channel-nav]");
+    const cards = document.querySelectorAll<HTMLElement>("[data-channel-card]");
+
+    if (!leftWrapper || !leftPinned || !navButtons.length || !cards.length) return;
+
+    const TOP_OFFSET = 112;
+
+    const updatePinnedPosition = () => {
+      if (window.innerWidth < 1024) {
+        leftPinned.style.position = "";
+        leftPinned.style.top = "";
+        leftPinned.style.bottom = "";
+        leftPinned.style.left = "";
+        leftPinned.style.width = "";
+        return;
+      }
+
+      const wrapperRect = leftWrapper.getBoundingClientRect();
+      const pinnedHeight = leftPinned.offsetHeight;
+
+      if (wrapperRect.top > TOP_OFFSET) {
+        leftPinned.style.position = "relative";
+        leftPinned.style.top = "auto";
+        leftPinned.style.bottom = "auto";
+        leftPinned.style.left = "auto";
+        leftPinned.style.width = "auto";
+      } else if (wrapperRect.bottom - pinnedHeight > TOP_OFFSET) {
+        leftPinned.style.position = "fixed";
+        leftPinned.style.top = `${TOP_OFFSET}px`;
+        leftPinned.style.bottom = "auto";
+        leftPinned.style.left = `${wrapperRect.left}px`;
+        leftPinned.style.width = `${wrapperRect.width}px`;
+      } else {
+        leftPinned.style.position = "absolute";
+        leftPinned.style.top = "auto";
+        leftPinned.style.bottom = "0px";
+        leftPinned.style.left = "0px";
+        leftPinned.style.width = "100%";
+      }
+    };
+
+    const setActiveNav = (activeIndex: number) => {
+      navButtons.forEach((btn, idx) => {
+        if (idx === activeIndex) {
+          btn.classList.remove("border-transparent", "text-slate-600", "hover:text-[#103852]", "hover:border-[#ffd43b]");
+          btn.classList.add("border-[#0074b7]", "text-[#0074b7]", "bg-[#0074b7]/[0.06]", "rounded-r-md");
+        } else {
+          btn.classList.remove("border-[#0074b7]", "text-[#0074b7]", "bg-[#0074b7]/[0.06]", "rounded-r-md");
+          btn.classList.add("border-transparent", "text-slate-600", "hover:text-[#103852]", "hover:border-[#ffd43b]");
+        }
+      });
+    };
+
+    const updateActiveCardOnScroll = () => {
+      updatePinnedPosition();
+
+      const wrapperRect = leftWrapper.getBoundingClientRect();
+      const triggerLine = window.innerHeight * 0.42;
+      let currentActive = 0;
+
+      cards.forEach((card, idx) => {
+        const rect = card.getBoundingClientRect();
+        if (rect.top <= triggerLine) {
+          currentActive = idx;
+        }
+      });
+
+      if (wrapperRect.bottom <= window.innerHeight * 0.65) {
+        currentActive = cards.length - 1;
+      }
+
+      setActiveNav(currentActive);
+    };
+
+    window.addEventListener("scroll", updateActiveCardOnScroll, { passive: true });
+    window.addEventListener("resize", updateActiveCardOnScroll, { passive: true });
+    updateActiveCardOnScroll();
+
+    navButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const targetId = btn.getAttribute("data-target");
+        const targetEl = targetId ? document.getElementById(targetId) : null;
+        if (targetEl) {
+          const targetTop = targetEl.getBoundingClientRect().top + window.scrollY - TOP_OFFSET;
+          window.scrollTo({ top: targetTop, behavior: "smooth" });
+        }
+      });
+    });
+  }
+
+  initKanalLayananSticky();
+  document.addEventListener("astro:page-load", initKanalLayananSticky);
+</script>
