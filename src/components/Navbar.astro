@@ -50,9 +50,6 @@ function isContactMenu(label: string): boolean {
           alt="Logo Kementerian Pendidikan Dasar dan Menengah"
           class="h-8 sm:h-10 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
         />
-        <span class="text-white font-bold text-sm sm:text-base tracking-tight transition-colors group-hover:text-[#ffd43b]">
-          PPID
-        </span>
       </a>
 
       <!-- Desktop Menu Right -->
@@ -76,6 +73,7 @@ function isContactMenu(label: string): boolean {
                   <a
                     href={item.href}
                     data-nav-active={active ? "true" : "false"}
+                    data-nav-contact={isContact ? "true" : "false"}
                     class:list={[
                       "relative flex items-center gap-1.5 px-3 2xl:px-3.5 py-2 text-xs 2xl:text-[13px] font-semibold rounded-lg transition-all duration-200 whitespace-nowrap",
                       isContact
@@ -97,7 +95,7 @@ function isContactMenu(label: string): boolean {
                     {hasChildren && (
                       <ChevronDown
                         class:list={[
-                          "w-3.5 h-3.5 transition-transform duration-200 group-hover/nav:rotate-180",
+                          "nav-chevron w-3.5 h-3.5 transition-transform duration-200 group-hover/nav:rotate-180",
                           isContact
                             ? "text-[#103852] group-hover/nav:text-[#0074b7]"
                             : "text-white/80 group-hover/nav:text-[#ffd43b]",
@@ -317,8 +315,8 @@ function isContactMenu(label: string): boolean {
     const mobileDrawer = document.getElementById("mobile-menu-drawer");
     const iconOpen = document.getElementById("icon-menu-open");
     const iconClose = document.getElementById("icon-menu-close");
-    const navLinks = document.querySelectorAll(".nav-link");
-    const contactDividers = document.querySelectorAll(".nav-contact-divider");
+    const navLinks = document.querySelectorAll<HTMLElement>(".nav-link");
+    const contactDividers = document.querySelectorAll<HTMLElement>(".nav-contact-divider");
 
     const updateNavbarAppearance = () => {
       if (!navbar) return;
@@ -328,9 +326,9 @@ function isContactMenu(label: string): boolean {
       if (isScrolled) {
         navbar.classList.add(
           "shadow-md",
-          "bg-[#0074b7]/95",
+          "bg-white/95",
           "backdrop-blur-md",
-          "border-[#ffd43b]/45"
+          "border-slate-200/80"
         );
         navbar.classList.remove(
           "bg-[#005a8e]/35",
@@ -340,22 +338,37 @@ function isContactMenu(label: string): boolean {
 
         navLinks.forEach((link) => {
           const isActiveLink = link.getAttribute("data-nav-active") === "true";
-          if (!isActiveLink) {
-            link.classList.remove("text-white");
-            link.classList.add("text-white/95");
+          const chevron = link.querySelector(".nav-chevron");
+          const indicator = link.querySelector(".nav-indicator");
+
+          link.classList.remove("text-white", "text-white/95", "hover:text-[#ffd43b]", "hover:bg-white/10", "bg-white/12");
+          if (isActiveLink) {
+            link.classList.add("text-[#0074b7]", "bg-[#0074b7]/10");
+          } else {
+            link.classList.add("text-[#103852]", "hover:text-[#0074b7]", "hover:bg-[#0074b7]/8");
+          }
+
+          if (chevron) {
+            chevron.classList.remove("text-white/80", "group-hover/nav:text-[#ffd43b]");
+            chevron.classList.add("text-[#103852]/75", "group-hover/nav:text-[#0074b7]");
+          }
+
+          if (indicator) {
+            indicator.classList.remove("bg-[#ffd43b]");
+            indicator.classList.add("bg-[#0074b7]");
           }
         });
 
         contactDividers.forEach((div) => {
-          div.classList.remove("border-[#ffd43b]/45");
-          div.classList.add("border-[#ffd43b]/65");
+          div.classList.remove("border-[#ffd43b]/45", "border-[#ffd43b]/65");
+          div.classList.add("border-slate-200");
         });
       } else {
         navbar.classList.remove(
           "shadow-md",
-          "bg-[#0074b7]/95",
+          "bg-white/95",
           "backdrop-blur-md",
-          "border-[#ffd43b]/45"
+          "border-slate-200/80"
         );
         navbar.classList.add(
           "bg-[#005a8e]/35",
@@ -365,14 +378,29 @@ function isContactMenu(label: string): boolean {
 
         navLinks.forEach((link) => {
           const isActiveLink = link.getAttribute("data-nav-active") === "true";
-          if (!isActiveLink) {
-            link.classList.remove("text-white/95");
-            link.classList.add("text-white");
+          const chevron = link.querySelector(".nav-chevron");
+          const indicator = link.querySelector(".nav-indicator");
+
+          link.classList.remove("text-[#0074b7]", "text-[#103852]", "bg-[#0074b7]/10", "hover:text-[#0074b7]", "hover:bg-[#0074b7]/8");
+          if (isActiveLink) {
+            link.classList.add("text-[#ffd43b]", "bg-white/12");
+          } else {
+            link.classList.add("text-white", "hover:text-[#ffd43b]", "hover:bg-white/10");
+          }
+
+          if (chevron) {
+            chevron.classList.remove("text-[#103852]/75", "group-hover/nav:text-[#0074b7]");
+            chevron.classList.add("text-white/80", "group-hover/nav:text-[#ffd43b]");
+          }
+
+          if (indicator) {
+            indicator.classList.remove("bg-[#0074b7]");
+            indicator.classList.add("bg-[#ffd43b]");
           }
         });
 
         contactDividers.forEach((div) => {
-          div.classList.remove("border-[#ffd43b]/65");
+          div.classList.remove("border-slate-200", "border-[#ffd43b]/65");
           div.classList.add("border-[#ffd43b]/45");
         });
       }
